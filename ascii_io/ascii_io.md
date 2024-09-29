@@ -1,4 +1,4 @@
-# ascii_io
+# ascii_io API
 
 ascii_io includes functions providing the ability to perform input and output operations involving Windows and Linux consoles. Functions in the ascii_io namespace include:
 
@@ -26,9 +26,9 @@ ncurses_init()
 ncurses_end()
 ```
 
+---
+## void print(const std::string& output)
 ```
-void print(const std::string& output)
-
 Description:
 prints to the terminal at whatever position the curser is at
 
@@ -36,9 +36,9 @@ Parameters:
 const std::string& output - string to be printed
 ```
 
+---
+## int getchar()
 ```
-int getchar()
-
 Description:
 blocks until user presses a key and returns the ascii value of the key pressed
 
@@ -46,16 +46,16 @@ return value:
 int - ascii value of the key pressed
 ```
 
+---
+## void clear()
 ```
-void clear()
-
 Description:
 clears the console
 ```
 
+---
+## std::string getline()
 ```
-std::string getline()
-
 Description:
 blocks while user types and returns after the user presses enter
 
@@ -63,9 +63,9 @@ return value:
 std::string - the string styped by the user before pressing enter
 ```
 
+---
+## void get_terminal_size(int& x, int& y)
 ```
-void get_terminal_size(int& x, int& y)
-
 Description:
 retrieves the terminal's height and width
 
@@ -74,9 +74,9 @@ int& x - value populated with the width of the terminal
 int& y - value populated with the height of the terminal
 ```
 
+---
+## void get_curser_position(int& x, int& y)
 ```
-void get_curser_position(int& x, int& y)
-
 Description:
 retrieves the curser's x and y position
 
@@ -85,23 +85,23 @@ int& x - value populated with the x position of the curser
 int& y - value populated with the y position of the curser
 ```
 
+---
+## void hide_curser()
 ```
-void hide_curser()
-
 Description:
 hides the curser from view on the terminal
 ```
 
+---
+## void show_curser()
 ```
-void show_curser()
-
 Description:
 make the curser visible on the terminal
 ```
 
+---
+## void move_curser_up(unsigned int amount=1)
 ```
-void move_curser_up(unsigned int amount=1)
-
 Description:
 moves the curser up by specified amount
 
@@ -109,9 +109,9 @@ Parameters:
 unsigned int amount - number of positions the curser should move up (defaults to one if no parameter included)
 ```
 
+---
+## void move_curser_down(unsigned int amount=1)
 ```
-void move_curser_down(unsigned int amount=1)
-
 Description:
 moves the curser down by specified amount
 
@@ -119,9 +119,9 @@ Parameters:
 unsigned int amount - number of positions the curser should move down (defaults to one if no parameter included)
 ```
 
+---
+## void move_curser_right(unsigned int amount=1)
 ```
-void move_curser_right(unsigned int amount=1)
-
 Description:
 moves the curser right by specified amount
 
@@ -129,9 +129,9 @@ Parameters:
 unsigned int amount - number of positions the curser should move right (defaults to one if no parameter included)
 ```
 
+---
+## void move_curser_left(unsigned int amount=1)
 ```
-void move_curser_left(unsigned int amount=1)
-
 Description:
 moves the curser left by specified amount
 
@@ -139,9 +139,9 @@ Parameters:
 unsigned int amount - number of positions the curser should move left (defaults to one if no parameter included)
 ```
 
+---
+## void move_curser_to_position(unsigned int x, unsigned int y)
 ```
-void move_curser_to_position(unsigned int x, unsigned int y)
-
 Description:
 moves the curser to specified position on the terminal
 
@@ -150,9 +150,9 @@ int x - x position where the curser should be moved
 int y - y position where the curser should be moved
 ```
 
+---
+## void set_color(int foreground, int background, bool bold = false)
 ```
-void set_color(int foreground, int background, bool bold = false)
-
 Description:
 sets the foreground and background of the terminal for any printing to the terminal that follows (setting bold to true will cause the foreground to become brighter)
 
@@ -161,6 +161,8 @@ int foreground - integer code defining the foreground color (format_tools has va
 int background - integer code defining the background color (format_tools has values containing the color codes i.e. format_tools::black)
 bool bold - makes the foreground brighter when set to true
 ```
+
+---
 
 ascii_io contains constant values mapping keyboard buttons to corresponding ascii codes:
 
