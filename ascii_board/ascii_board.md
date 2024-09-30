@@ -153,7 +153,7 @@ char ignore_character - defines character in value that should be ignored: whate
 
 ---
 ## set_tile
-<H3> void set_tile(int row, int column, std::string value, char ignore_character, const std::vector<format_tools::index_format& colors) </H3>
+**void set_tile(int row, int column, std::string value, char ignore_character, const std::vector<format_tools::index_format>& colors)**
 
 ```
 Description:
@@ -169,7 +169,7 @@ const std::vector<format_tools::index_format& colors - vector of index_format st
 
 ---
 ## set_row
-<H3> void set_row(int row, std::string value, char ignore_character) </H3>
+**void set_row(int row, std::string value, char ignore_character)**
 
 ```
 Description:
@@ -183,7 +183,7 @@ char ignore_character - defines character in value that should be ignored: whate
 
 ---
 ## set_row
-<H3> void set_row(int row, std::string value, char ignore_character, const std::vector<format_tools::index_format>& colors) </H3>
+**void set_row(int row, std::string value, char ignore_character, const std::vector<format_tools::index_format>& colors)**
 
 ```
 Description:
@@ -198,7 +198,7 @@ const std::vector<format_tools::index_format& colors - vector of index_format st
 
 ---
 ## set_column
-<H3> void set_column(int column, std::string value, char ignore_character) </H3>
+**void set_column(int column, std::string value, char ignore_character)**
 
 ```
 Description:
@@ -212,7 +212,7 @@ char ignore_character - defines character in value that should be ignored: whate
 
 ---
 ## set_column
-<H3> void set_column(int column, std::string value, char ignore_character, const std::vector<format_tools::index_format>& colors) </H3>
+**void set_column(int column, std::string value, char ignore_character, const std::vector<format_tools::index_format>& colors)**
 
 ```
 Description:
@@ -227,7 +227,7 @@ const std::vector<format_tools::index_format& colors - vector of index_format st
 
 ---
 ## set_all
-<H3> void set_all(std::string value, char ignore_character) </H3>
+**void set_all(std::string value, char ignore_character)**
 
 ```
 Description:
@@ -240,7 +240,7 @@ char ignore_character - defines character in value that should be ignored: whate
 
 ---
 ## set_all
-<H3> void set_all(std::string value, char ignore_character, const std::vector<format_tools::index_format>& colors) </H3>
+**void set_all(std::string value, char ignore_character, const std::vector<format_tools::index_format>& colors)**
 
 ```
 Description:
@@ -254,7 +254,7 @@ const std::vector<format_tools::index_format& colors - vector of index_format st
 
 ---
 ## set_tile_character
-<H3> void set_tile_character(int row, int column, char character, unsigned int character_index) </H3>
+**void set_tile_character(int row, int column, char character, unsigned int character_index)**
 
 ```
 Description:
@@ -269,7 +269,7 @@ unsigned int character_index - index of tile's string that should be set
 
 ---
 ## get_tile
-<H3> std::string get_tile(int row, int column) </H3>
+**std::string get_tile(int row, int column)**
 
 ```
 Description:
@@ -285,7 +285,7 @@ std::string - value of the tile at specified coordinate
 
 ---
 ## get_tile_character
-<H3> char get_tile_character(int row, int column, unsigned int character_index) </H3>
+**char get_tile_character(int row, int column, unsigned int character_index)**
 
 ```
 Description:
@@ -302,7 +302,7 @@ char - character at specified coordinates
 
 ---
 ## get_board
-<H3> std::string get_board() </H3>
+**std::string get_board()**
 
 ```
 Description:
@@ -314,7 +314,7 @@ std::string - the board
 
 ---
 ## add_configuration
-<H3> void add_configuration(board_configuration configuration) </H3>
+**void add_configuration(board_configuration configuration)**
 
 ```
 Description:
@@ -326,7 +326,7 @@ board_configuration configuration - structure holding the board configuration's 
 
 ---
 ## add_configuration
-<H3> void add_configuration(std::string name_id, int row, int column, std::string value, char ignore_character) </H3>
+**void add_configuration(std::string name_id, int row, int column, std::string value, char ignore_character)**
 
 ```
 Description:
@@ -342,7 +342,7 @@ char ignore_character - defines character in value that should be ignored: whate
 
 ---
 ## add_configuration
-<H3> void add_configuration(std::string name_id, int row, int column, std::string value, char ignore_character, const std::vector<format_tools::index_format>& colors) </H3>
+**void add_configuration(std::string name_id, int row, int column, std::string value, char ignore_character, const std::vector<format_tools::index_format>& colors)**
 
 ```
 Description:
@@ -359,7 +359,7 @@ const std::vector<format_tools::index_format& colors - vector of index_format st
 
 ---
 ## activate_configuration
-<H3> void activate_configuration(int row, int column, std::string name_id) </H3>
+**void activate_configuration(int row, int column, std::string name_id)**
 
 ```
 Description:
@@ -373,7 +373,7 @@ std::string name_id - name that also acts as the id of the configuration
 
 ---
 ## activate_configuration
-<H3> void activate_configuration(std::string name_id) </H3>
+**void activate_configuration(std::string name_id)**
 
 ```
 Description:
@@ -385,7 +385,7 @@ std::string name_id - name that also acts as the id of the configuration
 
 ---
 ## deactivate_configuration
-<H3> void deactivate_configuration(int row, int column, std::string name_id) </H3>
+**void deactivate_configuration(int row, int column, std::string name_id)**
 
 ```
 Description:
@@ -399,7 +399,7 @@ std::string name_id - name that also acts as the id of the configuration
 
 ---
 ## deactivate_configuration
-<H3> void deactivate_configuration(std::string name_id) </H3>
+**void deactivate_configuration(std::string name_id)**
 
 ```
 Description:
@@ -411,7 +411,7 @@ std::string name_id - name that also acts as the id of the configuration
 
 ---
 ## load_configuration
-<H3> std::string load_configuration(std::string path) </H3>
+**std::string load_configuration(std::string path)**
 
 ```
 Description:
@@ -426,7 +426,7 @@ std::string - configuration's value loaded from file
 
 ---
 ## load_configuration
-<H3> void load_configuration(std::string path, std::string name_id, int row, int column, char ignore_character) </H3>
+**void load_configuration(std::string path, std::string name_id, int row, int column, char ignore_character)**
 
 ```
 Description:
@@ -442,7 +442,7 @@ char ignore_character - defines character in value that should be ignored: whate
 
 ---
 ## load_configuration
-<H3> void load_configuration(std::string path, std::string name_id, int row, int column, char ignore_character, const std::vector<format_tools::index_format>& colors) </H3>
+**void load_configuration(std::string path, std::string name_id, int row, int column, char ignore_character, const std::vector<format_tools::index_format>& colors)**
 
 ```
 Description:
@@ -459,7 +459,7 @@ const std::vector<format_tools::index_format& colors - vector of index_format st
 
 ---
 ## get_number_of_columns
-<H3> int get_number_of_columns() </H3>
+**int get_number_of_columns()**
 
 ```
 Description:
@@ -471,7 +471,7 @@ int - number of columns in the board
 
 ---
 ## get_number_of_rows
-<H3> int get_number_of_rows() </H3>
+**int get_number_of_rows()**
 
 ```
 Description:
@@ -483,7 +483,7 @@ int - number of columns in the board
 
 ---
 ## display
-<H3> void display() </H3>
+**void display()**
 
 ```
 Description:
@@ -492,7 +492,7 @@ displays the latest state of the board on the frame by only updating the board a
 
 ---
 ## sync
-<H3> void sync() </H3>
+**void sync()**
 
 ```
 Description:
@@ -501,7 +501,7 @@ updates the latest state of the board to the frame
 
 ---
 ## get_action_tile
-<H3> action_tile get_action_tile(int row, int column) </H3>
+**action_tile get_action_tile(int row, int column)**
 
 ```
 Description:
