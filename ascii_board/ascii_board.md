@@ -76,7 +76,7 @@ struct action_tile
 # Function Descriptions
 ---
 ## ascii_board
-<H3> ascii_board(frame\* parent, std::string path, std::string special_operation = "none", bool start_logging=false, std::string logging_file_path="ascii_board.log") </H3>
+**ascii_board(frame\* parent, std::string path, std::string special_operation = "none", bool start_logging=false, std::string logging_file_path="ascii_board.log")**
 
 ```
 Description:
@@ -92,7 +92,7 @@ std::string logging_file_path - set the absolute or relative path to the logging
 
 ---
 ## clear_tile
-<H3> void clear_tile(int row, int column) </H3>
+**void clear_tile(int row, int column)**
 
 ```
 Description:
@@ -105,7 +105,7 @@ int column - column coordinate where the tile should be cleared
 
 ---
 ## clear_row
-<H3> void clear_row(int row) </H3>
+**void clear_row(int row)**
 
 ```
 Description:
@@ -117,7 +117,7 @@ int row - row coordinate where all tiles should be cleared
 
 ---
 ## clear_column
-<H3> void clear_column(int column) </H3>
+**void clear_column(int column)**
 
 ```
 Description:
@@ -129,7 +129,7 @@ int column - column coordinate where all tiles should be cleared
 
 ---
 ## clear_all
-<H3> void clear_all() </H3>
+**void clear_all()**
 
 ```
 Description:
@@ -138,7 +138,7 @@ sets all tiles of the board back to their default states
 
 ---
 ## set_tile
-<H3> void set_tile(int row, int column, std::string value, char ignore_character) </H3>
+**void set_tile(int row, int column, std::string value, char ignore_character)**
 
 ```
 Description:
