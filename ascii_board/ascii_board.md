@@ -75,7 +75,9 @@ struct action_tile
 ---
 # Function Descriptions
 ---
-## ascii_board(frame* parent, std::string path, std::string special_operation = "none", bool start_logging=false, std::string logging_file_path="ascii_board.log")
+## ascii_board
+<H3> ascii_board(frame\* parent, std::string path, std::string special_operation = "none", bool start_logging=false, std::string logging_file_path="ascii_board.log") </H3>
+
 ```
 Description:
 the constructor of the class responsible for loading the board configuration, adding the board widget to a parent frame, and initialize logging
@@ -89,7 +91,9 @@ std::string logging_file_path - set the absolute or relative path to the logging
 ```
 
 ---
-## void clear_tile(int row, int column)
+## clear_tile
+<H3> void clear_tile(int row, int column) </H3>
+
 ```
 Description:
 sets the tile at specified row and column of the board back to its default state
@@ -100,7 +104,9 @@ int column - column coordinate where the tile should be cleared
 ```
 
 ---
-## void clear_row(int row)
+## clear_row
+<H3> void clear_row(int row) </H3>
+
 ```
 Description:
 sets all tiles on specified row of the board back to their default states
@@ -110,7 +116,9 @@ int row - row coordinate where all tiles should be cleared
 ```
 
 ---
-## void clear_column(int column)
+## clear_column
+<H3> void clear_column(int column) </H3>
+
 ```
 Description:
 sets all tiles on specified column of the board back to their default states
@@ -120,14 +128,18 @@ int column - column coordinate where all tiles should be cleared
 ```
 
 ---
-## void clear_all()
+## clear_all
+<H3> void clear_all() </H3>
+
 ```
 Description:
 sets all tiles of the board back to their default states
 ```
 
 ---
-## void set_tile(int row, int column, std::string value, char ignore_character)
+## set_tile
+<H3> void set_tile(int row, int column, std::string value, char ignore_character) </H3>
+
 ```
 Description:
 sets the tile at specified row and column to desired value
@@ -140,7 +152,9 @@ char ignore_character - defines character in value that should be ignored: whate
 ```
 
 ---
-## void set_tile(int row, int column, std::string value, char ignore_character, const std::vector<format_tools::index_format& colors)
+## set_tile
+<H3> void set_tile(int row, int column, std::string value, char ignore_character, const std::vector<format_tools::index_format& colors) </H3>
+
 ```
 Description:
 sets the tile at specified row and column to the desired value and desired colors
@@ -154,7 +168,9 @@ const std::vector<format_tools::index_format& colors - vector of index_format st
 ```
 
 ---
-## void set_row(int row, std::string value, char ignore_character)
+## set_row
+<H3> void set_row(int row, std::string value, char ignore_character) </H3>
+
 ```
 Description:
 sets all tiles in specified row to the desired value (will only apply to tiles where the length of the value fits exactly)
@@ -166,7 +182,9 @@ char ignore_character - defines character in value that should be ignored: whate
 ```
 
 ---
-## void set_row(int row, std::string value, char ignore_character, const std::vector<format_tools::index_format>& colors)
+## set_row
+<H3> void set_row(int row, std::string value, char ignore_character, const std::vector<format_tools::index_format>& colors) </H3>
+
 ```
 Description:
 sets all tiles in specified row to the desired value and desired colors (will only apply to tiles where the length of the value fits exactly)
@@ -179,7 +197,9 @@ const std::vector<format_tools::index_format& colors - vector of index_format st
 ```
 
 ---
-## void set_column(int column, std::string value, char ignore_character)
+## set_column
+<H3> void set_column(int column, std::string value, char ignore_character) </H3>
+
 ```
 Description:
 sets all tiles in specified column to the desired value (will only apply to tiles where the length of the value fits exactly)
@@ -191,7 +211,9 @@ char ignore_character - defines character in value that should be ignored: whate
 ```
 
 ---
-## void set_column(int column, std::string value, char ignore_character, const std::vector<format_tools::index_format>& colors)
+## set_column
+<H3> void set_column(int column, std::string value, char ignore_character, const std::vector<format_tools::index_format>& colors) </H3>
+
 ```
 Description:
 sets all tiles in specified column to the desired value (will only apply to tiles where the length of the value fits exactly)
@@ -204,7 +226,9 @@ const std::vector<format_tools::index_format& colors - vector of index_format st
 ```
 
 ---
-## void set_all(std::string value, char ignore_character)
+## set_all
+<H3> void set_all(std::string value, char ignore_character) </H3>
+
 ```
 Description:
 sets all tiles to the desired value (will only apply to tiles where the length of the value fits exactly)
@@ -215,7 +239,9 @@ char ignore_character - defines character in value that should be ignored: whate
 ```
 
 ---
-## void set_all(std::string value, char ignore_character, const std::vector<format_tools::index_format>& colors)
+## set_all
+<H3> void set_all(std::string value, char ignore_character, const std::vector<format_tools::index_format>& colors) </H3>
+
 ```
 Description:
 sets all tiles to the desired value and colors (will only apply to tiles where the length of the value fits exactly)
@@ -227,7 +253,9 @@ const std::vector<format_tools::index_format& colors - vector of index_format st
 ```
 
 ---
-## void set_tile_character(int row, int column, char character, unsigned int character_index)
+## set_tile_character
+<H3> void set_tile_character(int row, int column, char character, unsigned int character_index) </H3>
+
 ```
 Description:
 sets the character of a tile at specified coordinate to desired character
@@ -240,7 +268,9 @@ unsigned int character_index - index of tile's string that should be set
 ```
 
 ---
-## std::string get_tile(int row, int column)
+## get_tile
+<H3> std::string get_tile(int row, int column) </H3>
+
 ```
 Description:
 returns the value of tile at specified coordinate
@@ -254,7 +284,9 @@ std::string - value of the tile at specified coordinate
 ```
 
 ---
-## char get_tile_character(int row, int column, unsigned int character_index)
+## get_tile_character
+<H3> char get_tile_character(int row, int column, unsigned int character_index) </H3>
+
 ```
 Description:
 returns the character of tile at specified coordinate
@@ -269,7 +301,9 @@ char - character at specified coordinates
 ```
 
 ---
-## std::string get_board()
+## get_board
+<H3> std::string get_board() </H3>
+
 ```
 Description:
 generates and then returns the board
@@ -279,7 +313,9 @@ std::string - the board
 ```
 
 ---
-## void add_configuration(board_configuration configuration)
+## add_configuration
+<H3> void add_configuration(board_configuration configuration) </H3>
+
 ```
 Description:
 adds board configuration as a structure to ascii_board's data
@@ -289,7 +325,9 @@ board_configuration configuration - structure holding the board configuration's 
 ```
 
 ---
-## void add_configuration(std::string name_id, int row, int column, std::string value, char ignore_character)
+## add_configuration
+<H3> void add_configuration(std::string name_id, int row, int column, std::string value, char ignore_character) </H3>
+
 ```
 Description:
 adds board configuration as parameters to ascii_board's data
@@ -303,7 +341,9 @@ char ignore_character - defines character in value that should be ignored: whate
 ```
 
 ---
-## void add_configuration(std::string name_id, int row, int column, std::string value, char ignore_character, const std::vector<format_tools::index_format>& colors)
+## add_configuration
+<H3> void add_configuration(std::string name_id, int row, int column, std::string value, char ignore_character, const std::vector<format_tools::index_format>& colors) </H3>
+
 ```
 Description:
 adds board configuration as parameters to ascii_board's data and includes colors in parameters
@@ -318,7 +358,9 @@ const std::vector<format_tools::index_format& colors - vector of index_format st
 ```
 
 ---
-## void activate_configuration(int row, int column, std::string name_id)
+## activate_configuration
+<H3> void activate_configuration(int row, int column, std::string name_id) </H3>
+
 ```
 Description:
 sets the board tile at specified row and column to value of configuration defined by name_id
@@ -330,7 +372,9 @@ std::string name_id - name that also acts as the id of the configuration
 ```
 
 ---
-## void activate_configuration(std::string name_id)
+## activate_configuration
+<H3> void activate_configuration(std::string name_id) </H3>
+
 ```
 Description:
 sets the board tiles everywhere where the configuration applies to value of configuration defined by name_id
@@ -340,7 +384,9 @@ std::string name_id - name that also acts as the id of the configuration
 ```
 
 ---
-## void deactivate_configuration(int row, int column, std::string name_id)
+## deactivate_configuration
+<H3> void deactivate_configuration(int row, int column, std::string name_id) </H3>
+
 ```
 Description:
 sets the board tile at specified row and column to default value except for character positions where the configuration value has ignore characters
@@ -352,7 +398,9 @@ std::string name_id - name that also acts as the id of the configuration
 ```
 
 ---
-## void deactivate_configuration(std::string name_id)
+## deactivate_configuration
+<H3> void deactivate_configuration(std::string name_id) </H3>
+
 ```
 Description:
 sets all board tiles to default value except for character positions where the configuration value has ignore characters
@@ -362,7 +410,9 @@ std::string name_id - name that also acts as the id of the configuration
 ```
 
 ---
-## std::string load_configuration(std::string path)
+## load_configuration
+<H3> std::string load_configuration(std::string path) </H3>
+
 ```
 Description:
 loads a configuration's value from a file at specified path
@@ -375,7 +425,9 @@ std::string - configuration's value loaded from file
 ```
 
 ---
-## void load_configuration(std::string path, std::string name_id, int row, int column, char ignore_character)
+## load_configuration
+<H3> void load_configuration(std::string path, std::string name_id, int row, int column, char ignore_character) </H3>
+
 ```
 Description:
 loads a configuration's value from a file at specified path and immediatly adds the configuration using parameters into ascci_board's data
@@ -389,7 +441,9 @@ char ignore_character - defines character in value that should be ignored: whate
 ```
 
 ---
-## void load_configuration(std::string path, std::string name_id, int row, int column, char ignore_character, const std::vector<format_tools::index_format>& colors)
+## load_configuration
+<H3> void load_configuration(std::string path, std::string name_id, int row, int column, char ignore_character, const std::vector<format_tools::index_format>& colors) </H3>
+
 ```
 Description:
 loads a configuration's value from a file at specified path and immediatly add the configuration using parameters into ascci_board's data and includes colors in parameters
@@ -404,7 +458,9 @@ const std::vector<format_tools::index_format& colors - vector of index_format st
 ```
 
 ---
-## int get_number_of_columns()
+## get_number_of_columns
+<H3> int get_number_of_columns() </H3>
+
 ```
 Description:
 returns the number of columns in the board
@@ -414,7 +470,9 @@ int - number of columns in the board
 ```
 
 ---
-## int get_number_of_rows()
+## get_number_of_rows
+<H3> int get_number_of_rows() </H3>
+
 ```
 Description:
 returns the number of rows in the board
@@ -424,21 +482,27 @@ int - number of columns in the board
 ```
 
 ---
-## void display()
+## display
+<H3> void display() </H3>
+
 ```
 Description:
 displays the latest state of the board on the frame by only updating the board and not the entire frame
 ```
 
 ---
-## void sync()
+## sync
+<H3> void sync() </H3>
+
 ```
 Description:
 updates the latest state of the board to the frame
 ```
 
 ---
-## action_tile get_action_tile(int row, int column)
+## get_action_tile
+<H3> action_tile get_action_tile(int row, int column) </H3>
+
 ```
 Description:
 returns the action tile data structure of the tile at specified row and column
