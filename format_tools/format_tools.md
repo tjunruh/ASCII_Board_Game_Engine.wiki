@@ -1,0 +1,531 @@
+# format_tools API
+
+format_tools includes functions providing the ability to perform fromatting operations on strings and vectors of strings. There primary task is to be used by other classes in ASCII_Board_Game_Engine, but they are made available to use in an API also. Functions in the format_tools namespace include:
+
+```
+std::vector<std::string> split_string(std::string str, char split_character)
+void cut_word(const std::string& word, unsigned int length, std::string& first_section, std::string& second_section)
+std::string get_spacing(unsigned int length, char space_char)
+std::string fill_line(std::string input, unsigned int length, std::string alignment)
+std::vector<std::string> fill_lines(std::vector<std::string> input, unsigned int length, std::string alignment)
+std::vector<std::string> add_lines(std::vector<std::string> lines, unsigned int number_of_added_lines, unsigned int line_length)
+std::string fuse_columns_into_row(text_column data, unsigned int& lines)
+std::vector<std::string> get_lines(const std::string& output_string)
+std::vector<std::string> get_lines(const std::string& content, unsigned int width, unsigned int current_position=0)
+std::string get_string(const std::vector<std::string>& lines)
+std::vector<std::string> remove_trailing_whitespace(const std::vector<std::string>& lines)
+void mask_string(std::string& new_string, const std::string& old_string)
+void remove_newline_characters(std::string& text)
+std::vector<index_format> sort(std::vector<index_format>& index_colors)
+int calculate_flag_number(const std::vector<index_format>& index_colors, int index)
+bool index_found(const std::vector<index_format>& index_colors, int index)
+std::vector<index_format> combine(const std::vector<index_format>& format_1, const std::vector<index_format>& format_2)
+int get_min_format_index(const std::vector<index_format>& format_vec)
+std::vector<content_format> convert(std::vector<index_format> index_vec, const std::string& content)
+std::vector<index_format> convert(const std::vector<coordinate_format>& coordinate_vec, int width)
+std::vector<coordinate_format> convert(const std::vector<index_format>& index_vec, const std::vector<std::string>& lines)
+std::vector<int> set_flags(std::vector<index_format>& index_colors, std::string& content, char flag)
+void convert_flags(std::vector<coordinate_format>& coordinate_colors, const std::vector<index_format>& index_colors, std::vector<int> ignore_flags, std::vector<std::string>& lines, char flag)
+std::vector<content_format> fit_to_width(const std::vector<content_format>& content_vec, unsigned int width)
+std::vector<std::string> remove_newline_characters(std::vector<std::string> lines)
+std::vector<std::string> add_newline_characters(std::vector<std::string> lines)
+unsigned int get_first_line_length(const std::string& content)
+```
+
+---
+# Function Descriptions
+---
+## split_string
+**std::vector<std::string> split_string(std::string str, char split_character)**
+```
+Description:
+split string into sections separated by a specified character
+
+Parameters:
+std::string str - string to be split
+char split_character - character that should indicate where the string should be split
+
+Return value:
+std::vector<std::string> - vector of strings that have been split from input string (note that the split_character is included in the vector between every split)
+```
+
+---
+## cut_word
+**void cut_word(const std::string& word, unsigned int length, std::string& first_section, std::string& second_section)**
+```
+Description:
+cuts string into two sections at specified point in the string
+
+Parameters:
+const std::string& word - input string that should be split into two sections
+unsigned int length - length of the first section extracted from input string
+std::string& first_section - output string extracted from beginning of first string
+std::string& second_section - output string extracted from the remainder of the input string
+```
+
+---
+## get_spacing
+**std::string get_spacing(unsigned int length, char space_char)**
+```
+Description:
+creates a string of specified length composed of a single type of character
+
+Parameters:
+unsigned int length - length that the created spacer should be
+char space_char - character that should be used to create the spacer
+
+Return value:
+std::string - spacer composed of specified character and specified length
+```
+
+---
+## fill_line
+**std::string fill_line(std::string input, unsigned int length, std::string alignment)**
+```
+Description:
+fills string with spaces either at beginning of string, end of string, or both according to alignment to reach specified length (Note that newline characters should be removed from input string before using this function)
+
+Parameters:
+std::string input - input string to be filled with spaces
+unsigned int length - length that output string should be
+std::string alignment - alignment of output string ("right", "left", or "center")
+
+Return value:
+std::string - filled string according to length and alignment
+```
+
+---
+## fill_lines
+**std::vector<std::string> fill_lines(std::vector<std::string> input, unsigned int length, std::string alignment)**
+```
+Description:
+fills multiple lines with spaces either at beginning of strings, end of strings, or both according to alignment to reach specified length (Note that newline characters should be removed from input lines before using this function)
+
+Parameters:
+std::vector<std::string> input - input lines that should be filled with spaces
+unsigned int length - length that output lines should be
+std::string alignment - alignment of output lines ("right, "left", "center", or "center block")
+
+Return value:
+std::vector<std::string> filled lines acoording to length and alignment
+```
+
+---
+## add_lines
+**std::vector<std::string> add_lines(std::vector<std::string> lines, unsigned int number_of_added_lines, unsigned int line_length)**
+```
+Description:
+appends lines full of spaces to end of input vector
+
+Parameters:
+std::vector<std::string> lines - input lines that should have empty lines appended to
+unsigned int number_of_added_lines - number of lines full of spaces that should be appended to the end of the input lines
+unsinged int line_length - length that the appended lines should be
+
+Return value:
+std::vector<std::string> - input lines plus empty lines appended to the end
+```
+
+---
+## fuse_columns_into_row
+**std::string fuse_columns_into_row(text_column data, unsigned int& lines)**
+```
+Description:
+fuses lines from different columns together to form a single row of lines (shorter columns will be filled out with empty lines of length specified in text_column structure)
+
+Parameters:
+text_column data - text_column structure containing vector of lines and vector of lengths of each column of lines
+unsigned int& lines - returned number of lines in longest column
+
+Return value:
+std::string - string generated from fusing columns together
+```
+
+---
+## get_lines
+**std::vector<std::string> get_lines(const std::string& output_string)**
+```
+Description:
+converts string into vector of strings by creating a new string in the vector after every '\n' character in the input string
+
+Parameters:
+const std::string& output_string - input string that should be parsed into lines
+
+Return value:
+std::vector<std::string> - lines parsed from input string
+```
+
+---
+## get_lines
+**std::vector<std::string> get_lines(const std::string& content, unsigned int width, unsigned int current_position=0)**
+```
+Description:
+parses input string into lines of specified width with exception of first line optionally starting at a index greater than 0 and less than width
+
+Parameters:
+const std::string& content - input string that should be parsed into lines
+unsigned int width - length that lines should be
+unsinged int current_position - position where the string should start being parsed into the first line (should be less than width)
+
+Return value
+std::vector<std::string> - lines parsed from input string
+```
+
+---
+## get_string
+**std::string get_string(const std::vector<std::string>& lines)**
+```
+Description:
+wraps lines in vector into string
+
+Parameters:
+const std::vector<std::string>& lines - vector of strings or lines that should be wrapped around into a single string
+
+Return value:
+std::string - string created by wrapping lines into single string
+```
+
+---
+## remove_trailing_whitespace
+**std::vector<std::string> remove_trailing_whitespace(const std::vector<std::string>& lines)**
+```
+Description:
+removes any spaces at the end of lines or empty lines full of spaces appended to end of vector (will not remove '\n' characters at the end of lines containing text
+
+Parameters:
+const std::vector<std::string>& lines - input lines to have trailing whitespace removed
+
+Return value:
+std::vector<std::string> - vector removed of trailing whitespace
+```
+
+---
+## mask_string
+**void mask_string(std::string& new_string, const std::string& old_string)**
+```
+Description:
+adds spaces to new_string where ever needed to cover old_string
+
+Parameters:
+std::string& new_string - string to be modified with whitespace to cover the space occupied by old_string
+const std::string& old_string - string to be covered by new_string
+```
+
+---
+## remove_newline_characters
+**void remove_newline_characters(std::string& text)**
+```
+Description:
+removes all '\n' characters from string
+
+Parameters:
+std::string& text - string to have all '\n' characters removed from
+```
+
+---
+## sort
+**std::vector<index_format> sort(std::vector<index_format>& index_colors)**
+```
+Description:
+sort vecotr of index_format structures in order of index with indexes going from lowest to highest
+
+Parameters:
+std::vector<index_format>& index_colors - vector of index_format structures to be sorted
+```
+
+---
+## calculate_flag_number
+**int calculate_flag_number(const std::vector<index_format>& index_colors, int index)**
+```
+Description:
+counts the number of index_format structures in vector with index less than specified index
+
+Parameters:
+const std::vector<index_format>& index_colors - vector of index_format structures to be analyzed
+int index - index defining benchmark to count number of strucutres with index less than
+
+Return value:
+int - number of structures in vector with index less than specified index
+```
+
+---
+## index_found
+**bool index_found(const std::vector<index_format>& index_colors, int index)**
+```
+Description:
+determines if any structures in vector have specified index
+
+Parameters:
+const std::vector<index_format>& index_colors - vector containing index_format structures to be analyzed
+int index - index to compare with indexes of index_format structures in vector
+
+Return value:
+bool - true if index found and false if not found
+```
+
+---
+## combine
+**std::vector<index_format> combine(const std::vector<index_format>& format_1, const std::vector<index_format>& format_2)**
+```
+Description:
+combines two vectors for index_format structures into one vector sorted from lowest index to highest index (if the two vectors have any structures with equal indexes, the two structures are merged into a single structure with true and non-none values are kept
+
+Parameters:
+const std::vector<index_format>& format_1 - first vector of index_format structures
+const std::vector<index_format>& format_2 - second vector of index_format_structures
+
+Return value:
+std::vector<index_format> - combined vector sorted from lowest index to highest index
+```
+
+---
+## get_min_format_index
+**int get_min_format_index(const std::vector<index_format>& format_vec)**
+```
+Description:
+retrieves the vector index of index_format structure within vector
+
+Parameters:
+const std::vector<index_format>& format_vec - vector containing index_format structures to be analyzed
+
+Return value:
+int - index in vector of index_format strucutre with lowest index (the first occuring element with lowest index will selected in the case of tie)
+```
+
+---
+## convert
+**std::vector<content_format> convert(std::vector<index_format> index_vec, const std::string& content)**
+```
+Description:
+convert vector of index_format structures into vector of content_format structures
+
+Parameters:
+std::vector<index_format> index_vec - vector of index_format structures to be converted
+const std::string& content - content to have content parsed from based on indexes provided in index_format structures and stored in content_format structures
+
+Return value:
+std::vector<content_format> - vector of content_format structures generated from input index_vec and content
+```
+
+---
+## convert
+**std::vector<index_format> convert(const std::vector<coordinate_format>& coordinate_vec, int width)**
+```
+Description:
+convert vector of coordinate_format structures into vector of index_format structures
+
+Parameters:
+const std::vector<coordinate_format>& coordinate_vec - vector of coordinate_format structures to be converted
+int width - width of lines (used to accuratly convert two dimensional coordinates into one dimensional indexes (the assumption is made that all lines are of the same length))
+
+Return value:
+std::vector<index_format> - vector of index_format structures generated from input coordinate_vec and width
+```
+
+---
+## convert
+**std::vector<coordinate_format> convert(const std::vector<index_format>& index_vec, const std::vector<std::string>& lines)**
+```
+Description:
+convert vector of index_format structures into vector of coordinate_format structures
+
+Parameters:
+const std::vector<index_format>& index_vec - vector of index_format structures to be converted
+const std::vector<std::string>& lines - lines cooresponding to index_vec used to convert one dimensional indexes in index_vec into two dimensional coordinates to populate a coordinate_format structure
+
+Return value:
+std::vector<coordinate_format> - vector of coordinate_format structures generated from input index_vec and lines
+```
+
+---
+## set_flags
+**std::vector<int> set_flags(std::vector<index_format>& index_colors, std::string& content, char flag)**
+```
+Description:
+inject flag character into content string at indexes specified by index_format structures in index_colors
+
+Parameters:
+std::vector<index_format>& index_colors - vector of index_format structures used to determine where flags should be placed in content string and then store existing character for later flag conversion
+std::string& content - string to have flags injected into at specified indexes according to index_format structures in index_colors vector
+char flag - character to be used as flag injected into content string
+
+Return value:
+std::vector<int> - indexes where chosen flag character already existed in content string before having the flag character injected
+```
+
+---
+## convert_flags
+**void convert_flags(std::vector<coordinate_format>& coordinate_colors, const std::vector<index_format>& index_colors, std::vector<int> ignore_flags, std::vector<std::string>& lines, char flag)**
+```
+Description:
+converts vector of index_format structures into vector of coordinate_format structures using flags injected into a string that was then converted to vector of lines
+
+Parameters:
+std::vector<coordinate_format>& coordinate_colors - vector of coordinate_format structures created from index_colors and lines injected with flag characters
+const std::vector<index_format>& index_vec - vector of index_format structures containing the flag replacement that should be used in place of flags that will be removed
+std::vector<int> ignore_flags - indexes where the flag in lines should not be replaced or used to generate a coordinate_format structure
+std::vector<std::string>& lines - lines containing flags used to generate coordinate_colors vector (flags will be replaced with original characters)
+char flag - character to be used as flag in lines
+```
+
+---
+## fit_to_width
+**std::vector<content_format> fit_to_width(const std::vector<content_format>& content_vec, unsigned int width)**
+```
+Description:
+break vector of content_format structures into more structure elements so that content in strucures does not cross index at multiples of specified width
+
+Parameters:
+const std::vector<content_format>& content_vec - vector of content_format structures to be split into more structures
+unsigned int width - width defining multiples that content in content_vec should not cross within a single structure
+
+Return value:
+std::vector<content_format> - vector of content_format structures that has been split so that content in a single structure does not cross and index that is a multiple of width
+```
+
+---
+## remove_newline_characters
+**std::vector<std::string> remove_newline_characters(std::vector<std::string> lines)**
+```
+Description:
+if the last character in a line is '\n' it will be removed
+
+Parameters:
+std::vector<std::string> lines - vector of strings that should have '\n' character removed from each line
+
+Return value:
+std::vector<std::string> - lines that have had '\n' character removed from the end of each line
+```
+
+---
+## add_newline_characters
+**std::vector<std::string> add_newline_characters(std::vector<std::string> lines)**
+```
+Description:
+add '\n' character to the end of each line in vector of strings
+
+Parameters:
+std::vector<std::string> lines - lines to have a '\n' character added to the end of each line
+
+Return value:
+std::vector<std::string> - lines that have had '\n' character added to the end of each line
+```
+
+---
+## get_first_line_length
+**unsigned int get_first_line_length(const std::string& content)**
+```
+Description:
+retrieves the length of the first line in string (the first line is the string until the first '\n' character)
+
+Parameters:
+const std::string& content - string to have the length of its first line calculated
+
+Return value:
+unsigned int - length of first line in string
+```
+
+---
+# Structure descriptions
+---
+## common_format
+```
+Values:
+int foreground_format = none
+int background_format = none
+bool bold = false
+bool dec = false
+
+Value descriptions:
+int foreground_format - integer code designating color of foreground on terminal (use color codes defined in format_tools)
+int background_format - integer code designating color of background on terminal (use color codes defined in format_tools)
+bool bold - if set to true, foreground color will become brighter
+bool dec - if set to true, characters should be interpreted as dec line drawing characters
+```
+
+---
+## index_format
+```
+Values:
+int index = 0
+common_format format
+char flag_replacement = ' '
+
+Value descriptions:
+int index - index in string where format should be activated until overridden by another format
+common_format format - structure defining colors and dec line drawing character activation
+char flag_replacement - value used to store character about to be replaced by a flag character
+```
+
+---
+## content_format
+```
+Values:
+std::string content = ""
+common_format format
+
+Value descriptions:
+std::string content - string that should have format applied to when printed to terminal
+common_format format - structure defining colors and dec line drawing character activation
+```
+
+---
+## coordinate_format
+```
+Values:
+int x_position = 0
+int y_position = 0
+common_format format
+
+Value description:
+int x_position - x coordinate in string of lines where format should be activated until overridden by another format
+int y_position - y coordinate in string of lines where format should be activated until overriddent by another format
+common_format format - structure defining colors and dec line drawing character activation
+```
+
+---
+## test_column
+```
+Values:
+std::vector<std::vector<std::string>> text
+std::vector<unsigned int> width
+
+Value description:
+std::vector<std::vector<std::string>> text - vector of columns of text with each column containing lines of text
+std::vector<unsigned int> width - width of lines in each column
+```
+
+---
+# Color codes
+```
+Windows:
+const int black = 30
+const int red = 31
+const int green = 32
+const int yellow = 33
+const int blue = 34
+const int magenta = 35
+const int cyan = 36
+const int white = 37
+const int none = 38
+
+Linux:
+const int black = 0
+const int red = 1
+const int green = 2
+const int yellow = 3
+const int blue = 4
+const int magenta = 5
+const int cyan = 6
+const int white = 7
+const int none = 8
+```
+
+---
+# Alignment keywords
+```
+const std::string right_alignment_keyword = "right"
+const std::string left_alignment_keyword = "left"
+const std::string center_alignment_keyword = "center"
+const std::string center_block_alignment_keyword = "center block"
+```
