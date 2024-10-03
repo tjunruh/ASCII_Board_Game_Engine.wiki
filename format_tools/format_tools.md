@@ -32,6 +32,44 @@ std::vector<std::string> add_newline_characters(std::vector<std::string> lines)
 unsigned int get_first_line_length(const std::string& content)
 ```
 
+Structures provided in the format_tools namespace include:
+
+```
+struct common_format
+{
+	int foreground_format = none;
+	int background_format = none;
+	bool bold = false;
+	bool dec = false;
+};
+
+struct index_format
+{
+	int index = 0;
+	common_format format;
+	char flag_replacement = ' ';
+};
+
+struct content_format
+{
+	std::string content = "";
+	common_format format;
+};
+
+struct coordinate_format
+{
+	int x_position = 0;
+	int y_position = 0;
+	common_format format;
+};
+
+struct text_column
+{
+	std::vector<std::vector<std::string>> text;
+	std::vector<unsigned int> width;
+};
+```
+
 ---
 # Function Descriptions
 ---
