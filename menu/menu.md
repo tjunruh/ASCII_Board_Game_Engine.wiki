@@ -1,6 +1,6 @@
 # menu API
 
-menu is a widget that displays options/items that can be selected by the user. Note that menu is derived from the **widget** base class so that the widget's public member functions also apply to label. Public member functions of the **menu** class include:
+menu is a widget that displays options/items that can be selected by the user. Note that menu is derived from the **widget** base class so that the widget's public member functions also apply to menu. Public member functions of the **menu** class include:
 
 ```
 menu(frame* parent, std::string special_operation="none", bool start_logging=false, std::string logging_file_path="menu.log")
