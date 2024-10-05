@@ -1,0 +1,45 @@
+# validate_board_config
+
+Usage:
+```
+Executing the binary on the command line will output instructions:
+
+Windows:
+.\validate_board_config.exe
+You must include the following argument:
+[1] Path to text file containing config
+
+Linux:
+./validate_board_config.out
+You must include the following argument:
+[1] Path to text file containing config
+```
+
+Look at build_board_config.md to create the board config file. An example of correct validation usage is:
+```
+Windows:
+.\validate_board_config.exe demo_board_config.txt
+
+Linux:
+./validate_board_config.out demo_board_config.txt
+
+Output:
+Passed: Board begin tag found.
+Passed: Board end tag found.
+Passed: Array dimensions begin tag found.
+Passed: Array dimensions end tag found.
+Passed: Action tiles begin tag found.
+Passed: Action tiles end tag found.
+Passed: Parenthesis validation in dimension field.
+Passed: Parenthesis validation in action tiles field.
+Passed: Correct number of parameters in dimension field parenthesis.
+Passed: Correct number of parameters in action tiles field parenthesis.
+Passed: Valid parameters in dimension filed.
+Passed: Valid parameters in action tiles field.
+Passed: Valid range using hyphen in action tiles field.
+Passed: Array dimensions valid.
+Passed: Board dimensions valid.
+All validations passed.
+```
+
+If there are any errors in validation, output will state what case failed and then exit. Currently, the specific line in the config causing the error will not be stated.
