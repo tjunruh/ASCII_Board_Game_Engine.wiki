@@ -1,0 +1,365 @@
+# widget API
+
+widget is the base class that all widget objects are derived from. Objects derived from widget are ascii_board, label, menu, and text_box. widget is not meant to be used by its self, but its functions are to be called from the derived classes. These functions include:
+```
+widget(frame* parent, std::string special_operation="none")
+void set_alignment(std::string alignment)
+void set_spacing(int top, int bottom, int left, int right)
+void set_border_spacing(int top, int bottom, int left, int right)
+void set_vertical_border(char border)
+void set_horizontal_border(char border)
+void set_corner_border(char border)
+void set_highlight_character(char character)
+void add_border()
+void refresh()
+void selectable()
+void unselectable()
+bool is_selectable()
+void get_spacing(int& top, int& bottom, int& left, int& right)
+void get_border_spacing(int& top, int& bottom, int& left, int& right)
+char get_vertical_border()
+char get_horizontal_border()
+char get_corner_border()
+char get_highlight_character()
+unsigned int get_width(bool include_spacing=false)
+unsigned int get_height(bool include_spacing=false)
+int get_x_origin()
+int get_y_origin()
+int get_widget_type()
+std::string get_output()
+std::string get_alignment()
+int start_logging(const std::string& file_path)
+void stop_logging()
+int reset_logging(const std::string& file_path)
+```
+
+---
+# Function Descriptions
+---
+## widget
+**widget(frame\* parent, std::string special_operation="none")**
+```
+Description:
+the constructor of the class responsible for adding the widget to a parent frame
+
+Parameters:
+frame* parent - the frame that the widget should be placed in
+std::string special_operation - optional parameter used to define how the widget should be placed in the frame (leaving blank will result in the widget being placed to the right of the last widget, "new line" will result in the widget being placed below on a new line, and "merge" will result in the widget being placed below the last widget but still in the same row)
+```
+
+---
+## set_alignment
+**void set_alignment(std::string alignment)**
+```
+Description:
+sets the alignment of text inside the widget
+
+Parameters:
+std::string alginment - alignment of the widget's text ("left", "right", "center", or "center block")
+```
+
+---
+## set_spacing
+**void set_spacing(int top, int bottom, int left, int right)**
+```
+Description:
+definies the number of spaces/lines that should be filled on the top, bottom, left, and right of the widget
+
+Parameters:
+int top - number of lines on the top of the widget
+int bottom - number of lines on the bottom of the widget
+int left - number of spaces on the left of the widget
+int right - number of spaces on the right of the widget
+```
+
+---
+## set_border_spacing
+**void set_border_spacing(int top, int bottom, int left, int right)**
+```
+Description:
+defines the number of spaces/lines that the border should be moved outward from the widget (the border spacing cannot exceed the widget's spacing set in set_spacing function)
+
+Parameters:
+int top - number of lines the border is moved up on the top side of widget
+int bottom - number of lines the border is moved down on the bottom side of widget
+int left - number of spaces the border is moved left on the left side of widget
+int right - number of spaces the border is moved right on the right side of widget
+```
+
+---
+## set_vertical_border
+**void set_vertical_border(char border)**
+```
+Description:
+defines the character used to draw the vertical section of the widget's border
+
+Parameters:
+char border - character that should be used to draw the vertical section of the widget's border
+```
+
+---
+## set_horizontal_border
+**void set_horizontal_border(char border)**
+```
+Description:
+defines the character used to draw the horizontal section of the widget's border
+
+Parameters:
+char border - character that should be used to draw the horizontal section of the widget's border
+```
+
+---
+## set_corner_border
+**void set_corner_border(char border)**
+```
+Description:
+defines the character used to draw the conrers of the widget's border
+
+Parameters:
+char border - character that should be used to draw the corners of the widget's border
+```
+
+---
+## set_highlight_character
+**void set_highlight_character(char character)**
+```
+Description:
+defines the character used to indicate the widget is being highlighted by the user
+
+Parameters:
+char character - character that should be used to visually highlight the widget
+```
+
+---
+## add_border
+**void add_border()**
+```
+Description:
+causes a border to be drawn about the widget when being displayed
+```
+
+---
+## refresh
+**void refresh()**
+```
+Description:
+regenerates the entire frame and displays it
+```
+
+---
+## selectable
+**void selectable()**
+```
+Description:
+enables the user to select the widget
+```
+
+---
+## unselectable
+**void unselectable()**
+```
+Description:
+disables the user from being able to select the widget
+```
+
+---
+## is_selectable
+**bool is_selectable()**
+```
+Description:
+indicates if the widget is selectable by the user
+
+Return value:
+bool - true if the widget is selectable and false if the widget is not selectable
+```
+
+---
+## get_spacing
+**void get_spacing(int& top, int& bottom, int& left, int& right)**
+```
+Description:
+retrieves the widget's spacing used to define how many spaces/lines should be placed on the top, bottom, left, and right of the widget
+
+Parameters:
+int& top - number of lines on the top of the widget
+int& bottom - number of lines on the bottom of the widget
+int& left - number of spaces on the left of the widget
+int& right - number of spaces on the right of the widget
+```
+
+---
+## get_border_spacing
+**void get_border_spacing(int& top, int& bottom, int& left, int& right)**
+```
+Description:
+retrieves the widget's border spacing used to define how many spaces/lines the border should be moved away from the widget's top, bottom, left, and right
+
+Parameters:
+int top - number of lines the border is moved up on the top side of widget
+int bottom - number of lines the border is moved down on the bottom side of widget
+int left - number of spaces the border is moved left on the left side of widget
+int right - number of spaces the border is moved right on the right side of widget
+```
+
+---
+## get_vertical_border
+**char get_vertical_border()**
+```
+Description:
+returns the character used to draw the vertical section of the border
+
+Return value:
+char - character that is being used to draw the vertical section of the widget's border
+```
+
+---
+## get_horizontal_border
+**char get_horizontal_border()**
+```
+Description:
+returns the character used to draw the horizontal section of the border
+
+Return value:
+char - character that is being used to draw the horizontal section of the widget's border
+```
+
+---
+## get_corner_border
+**char get_corner_border()**
+```
+Description:
+returns the character used to draw the corners of the border
+
+Return value:
+char - character that is being used to draw the corners of the border
+```
+
+---
+## get_highlight_character
+**char get_highlight_character()**
+```
+Description:
+returns the character used to highlight the widget
+
+Return value:
+char - character that is being used to highlight the widget
+```
+
+---
+## get_width
+**unsigned int get_width(bool include_spacing=false)**
+```
+Description:
+returns the width of the widget (number of spaces)
+
+Parameters:
+bool include_spacing - includes border and spacing in the width when set to true
+
+Return value:
+unsigned int - width of widget
+```
+
+---
+## get_height
+**unsigned int get_height(bool include_spacing=false)**
+```
+Description:
+returns the height of the widget (number of lines)
+
+Parameters:
+bool include_spacing - includes border and spacing in the height when set to true
+
+Return value:
+unsigned int - height of widget
+```
+
+---
+## get_x_origin
+**int get_x_origin()**
+```
+Description:
+returns the x position in the terminal where the widget's text starts (top left corner)
+
+Return value:
+int - x position in the terminal where the widget's text starts
+```
+
+---
+## get_y_origin
+**int get_y_origin()**
+```
+Description:
+returns the y position in the terminal where the widget's text starts (top left corner) (y position starts at top and moves down)
+
+Return value:
+int - y position in the terminal where the widget's text starts
+```
+
+---
+## get_widget_type
+**int get_widget_type()**
+```
+Description:
+returns the type of widget (WIDGET, TEXTBOX, MENU, BOARD, or LABEL)
+
+Return value:
+int - code designating type of widget (look at widget_types.md for widget type codes)
+```
+
+---
+## get_output
+**std::string get_output()**
+```
+Description:
+returns text in the widget
+
+Return value:
+std::string - text inside widget
+```
+
+---
+## get_alignment
+**std::string get_alignment()**
+```
+Description:
+returns the alignment of the widget used to align the widget's text
+
+Return value:
+std::string - alginment of the widget's text ("left", "right", "center" or "center block")
+```
+
+---
+## start_logging
+**int start_logging(const std::string& file_path)**
+```
+Description:
+starts logging debug logs from widget to a file
+
+Parameters:
+const std::string& file_path - absolute or relative path to file that should have widget debug logs written to
+
+Return value:
+int - status code that is either INVALID_PATH or SUCCESS
+```
+
+---
+## stop_logging
+**void stop_logging()**
+```
+Description:
+stops logging debug logs from frame to a file
+```
+
+---
+## reset_logging
+**int reset_logging(const std::string& file_path)**
+```
+Description:
+erases file at specified path and then continues to log debug information to file
+
+Parameters:
+const std::string& file_path - absolute or relative path to file that should be erased and then continue to have log messages written to
+
+Return value:
+int - status code that is either INVALID_PATH or SUCCESS
+```
