@@ -35,6 +35,8 @@ int get_number_of_rows()
 void display()
 void sync()
 action_tile get_action_tile(int row, int column)
+bool configuration_activated(std::string name_id, int row, int column)
+void modify_configuration(std::string target_name_id, std::string modification_name_id)
 ```
 
 Non-member structures provided in the header file include:
@@ -510,6 +512,35 @@ returns the action tile data structure of the tile at specified row and column
 Parameters:
 int row - row coordinate where the action_tile data structure should be retrieved
 int column - column coordinate where the action_tile data structure should be retrieved
+```
+
+---
+## configuration_activated
+**bool configuration_activated(std::string name_id, int row, int column)**
+
+```
+Description:
+indicates if a configuration is activated on an action tile of the board (a configuration will only be considered activated if all characters in the configuration are found on the specified action tile)
+
+Parameters:
+std::string name_id - name of the configuration to look for on the action tile
+int row - row coordinate of the action tile to look for the configuration
+int column - column coordinate of the action tile to look for the configuration
+
+Return value:
+bool - true if configuration is activated and false if configuration is not activated
+```
+
+---
+## modify_configuration
+**void modify_configuration(std::string target_name_id, std::string modification_name_id)**
+```
+Description:
+search for tiles where configurations identified by target_name_id are activated and activate configuration identified by modification_name_id on those action tiles (a configuration will only be considered activated if all characters in the configuration are found on the specified action tile)
+
+Parameters:
+std::string target_name_id - name of the configuration to be searched for where it is activated on the board
+std::string modification_name_id - name of the configuration to be activated on action tiles where the configuration identified by target_name_id is activated
 ```
 
 ---
