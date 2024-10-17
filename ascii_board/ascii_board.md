@@ -23,9 +23,9 @@ std::string get_board()
 void add_configuration(board_configuration configuration)
 void add_configuration(std::string name_id, int row, int column, std::string value, char ignore_character)
 void add_configuration(std::string name_id, int row, int column, std::string value, char ignore_character, const std::vector<format_tools::index_format>& colors)
-void activate_configuration(int row, int column, std::string name_id)
+void activate_configuration(std::string name_id, int row, int column)
 void activate_configuration(std::string name_id)
-void deactivate_configuration(int row, int column, std::string name_id)
+void deactivate_configuration(std::string name_id, int row, int column)
 void deactivate_configuration(std::string name_id)
 std::string load_configuration(std::string path)
 void load_configuration(std::string path, std::string name_id, int row, int column, char ignore_character)
@@ -359,16 +359,16 @@ const std::vector<format_tools::index_format& colors - vector of index_format st
 
 ---
 ## activate_configuration
-**void activate_configuration(int row, int column, std::string name_id)**
+**void activate_configuration(std::string name_id, int row, int column)**
 
 ```
 Description:
 sets the board tile at specified row and column to value of configuration defined by name_id
 
 Parameters:
+std::string name_id - name that also acts as the id of the configuration
 int row - row on the board where the configuration should apply (setting to -1 makes configuration apply to all rows)
 int column - column on the board where the configuration should apply (setting to -1 makes configuration apply to all columns)
-std::string name_id - name that also acts as the id of the configuration
 ```
 
 ---
@@ -385,16 +385,16 @@ std::string name_id - name that also acts as the id of the configuration
 
 ---
 ## deactivate_configuration
-**void deactivate_configuration(int row, int column, std::string name_id)**
+**void deactivate_configuration(std::string name_id, int row, int column)**
 
 ```
 Description:
 sets the board tile at specified row and column to default value except for character positions where the configuration value has ignore characters
 
 Parameters:
+std::string name_id - name that also acts as the id of the configuration
 int row - row on the board where the configuration should apply (setting to -1 makes configuration apply to all rows)
 int column - column on the board where the configuration should apply (setting to -1 makes configuration apply to all columns)
-std::string name_id - name that also acts as the id of the configuration
 ```
 
 ---
