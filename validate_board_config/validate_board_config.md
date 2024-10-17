@@ -42,4 +42,4 @@ Passed: Board dimensions valid.
 All validations passed.
 ```
 
-If there are any errors in validation, output will state what case failed and then exit. Currently, the specific line in the config causing the error will not be stated.
+If there are any errors in validation, output will state what case failed, the line number of the field where the error occurred, and the content of the line where the error occurred.
