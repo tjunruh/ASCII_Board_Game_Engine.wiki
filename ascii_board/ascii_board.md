@@ -3,7 +3,7 @@
 ascii_board is a widget that loads a board configuration and can be customized to configure each tile on the board as desired. Note that ascii_board is derived from the **widget** base class so that the widget's public member functions also apply to ascii_board. Public member functions of the **ascii_board** class include:
 
 ```
-ascii_board(frame* parent, std::string path, std::string special_operation = "none", bool start_logging=false, std::string logging_file_path="ascii_board.log")
+ascii_board(frame* parent, std::string path, std::string name_id, std::string special_operation = "none", bool start_logging=false, std::string logging_file_path="ascii_board.log")
 void clear_tile(int row, int column)
 void clear_row(int row)
 void clear_column(int column)
@@ -37,6 +37,8 @@ void sync()
 action_tile get_action_tile(int row, int column)
 bool configuration_activated(std::string name_id, int row, int column)
 void modify_configuration(std::string target_name_id, std::string modification_name_id)
+int load_board_translation(std::string name_id, std::string path)
+void use_translation(std::string name_id)
 ```
 
 Non-member structures provided in the header file include:
@@ -78,7 +80,7 @@ struct action_tile
 # Function Descriptions
 ---
 ## ascii_board
-**ascii_board(frame\* parent, std::string path, std::string special_operation = "none", bool start_logging=false, std::string logging_file_path="ascii_board.log")**
+**ascii_board(frame\* parent, std::string path, std::string name_id, std::string special_operation = "none", bool start_logging=false, std::string logging_file_path="ascii_board.log")**
 
 ```
 Description:
@@ -87,6 +89,7 @@ the constructor of the class responsible for loading the board configuration, ad
 Parameters:
 frame* parent - the frame that the board should be placed in
 std::string path - absolute or relative path to the board configuration file (the board configuration file is generated using build_board_config
+std::string name_id - name to uniquely identify default board incase board translation are used
 std::string special_operation - optional parameter used to define how the ascii_board widget should be placed in the frame (leaving blank will result in the widget being placed to the right of the last widget, "new line" will result in the widget being placed below on a new line, and "merge" will result in the widget being placed below the last widget but still in the same row)
 bool start_logging - if set to true, a log file will be created where logs from ascii_board member functions will be listed
 std::string logging_file_path - set the absolute or relative path to the logging file (if not specified, the log file will be created as ascii_board.log)
@@ -541,6 +544,37 @@ search for tiles where configurations identified by target_name_id are activated
 Parameters:
 std::string target_name_id - name of the configuration to be searched for where it is activated on the board
 std::string modification_name_id - name of the configuration to be activated on action tiles where the configuration identified by target_name_id is activated
+```
+
+---
+## load_board_translation
+**int load_board_translation(std::string name_id, std::string path)**
+```
+Description:
+loads a board configuration from file at specified path and will be identified by name_id (translations are useful to display the board in different orientations so the board can be displayed for different player's views)
+
+Parameters:
+std::string name_id - name identifing the translation
+std::string path - absolute or relative path to the file containing a board configuration
+
+Return value:
+int - status that will be:
+      SUCCESS if loaded successfully
+	  INVALID_PATH if the configuration cannot be loaded at specified path
+	  INVALID_CONFIG if the configuration is invalid
+	  INVALID_LENGTH if the dimensions of the array or the number of action tiles defined in the board config do not match that of the original board config loaded in the constructor
+	  ELEMENT_NOT_FOUND if an action tile in the translation is defined to be at an array coordinate not defined by an action tile in the original board configuration loaded in the constructor
+```
+
+---
+## use_translation
+**void use_translation(std::string name_id)**
+```
+Description:
+activates a loaded translation and moves action tiles as they are to be at new locations defined by the translation (translations are useful to display the board in different orientations so the board can be displayed for different player's views)
+
+Parameters:
+std::string name_id - name identifing the translation to be used
 ```
 
 ---
