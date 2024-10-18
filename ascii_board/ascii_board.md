@@ -560,10 +560,10 @@ std::string path - absolute or relative path to the file containing a board conf
 Return value:
 int - status that will be:
       SUCCESS if loaded successfully
-	  INVALID_PATH if the configuration cannot be loaded at specified path
-	  INVALID_CONFIG if the configuration is invalid
-	  INVALID_LENGTH if the dimensions of the array or the number of action tiles defined in the board config do not match that of the original board config loaded in the constructor
-	  ELEMENT_NOT_FOUND if an action tile in the translation is defined to be at an array coordinate not defined by an action tile in the original board configuration loaded in the constructor
+      INVALID_PATH if the configuration cannot be loaded at specified path
+      INVALID_CONFIG if the configuration is invalid
+      INVALID_LENGTH if the dimensions of the array or the number of action tiles defined in the board config do not match that of the original board config loaded in the constructor
+      ELEMENT_NOT_FOUND if an action tile in the translation is defined to be at an array coordinate not defined by an action tile in the original board configuration loaded in the constructor
 ```
 
 ---
