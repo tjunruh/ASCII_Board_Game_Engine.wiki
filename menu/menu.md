@@ -24,7 +24,7 @@ void separate_items(bool separate)
 # Function Descriptions
 ---
 ## menu
-**menumenu(frame* parent, std::string special_operation="none", unsigned int lines_count=0, bool start_logging=false, std::string logging_file_path="menu.log")**
+**menu(frame\* parent, std::string special_operation="none", unsigned int lines_count=0, bool start_logging=false, std::string logging_file_path="menu.log")**
 ```
 Description:
 the constructor of the class responsible for adding the widget to a parent frame and initializing logging
