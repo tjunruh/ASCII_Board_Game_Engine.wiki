@@ -3,23 +3,28 @@
 menu is a widget that displays options/items that can be selected by the user. Note that menu is derived from the **widget** base class so that the widget's public member functions also apply to menu. Public member functions of the **menu** class include:
 
 ```
-menu(frame* parent, std::string special_operation="none", bool start_logging=false, std::string logging_file_path="menu.log")
+menu(frame* parent, std::string special_operation="none", unsigned int lines_count=0, bool start_logging=false, std::string logging_file_path="menu.log")
 int append_item(std::string item)
+int set_item_label(std::string item, const std::string& label)
 void set_cursor(char cursor)
+char get_cursor()
 void set_controls(int select, int up, int down, int quit)
 void get_controls(int& select, int& up, int& down, int& quit)
+void set_separater_characters(char horizontal_char, char vertical_char, char intersection_char, char endpoint_char)
+void get_separater_characters(char& horizontal_char, char& vertical_char, char& intersection_char, char& endpoint_char)
 std::string get_selection()
 void enable_quit()
 void disable_quit()
 void display()
 void sync()
+void separate_items(bool separate)
 ```
 
 ---
 # Function Descriptions
 ---
 ## menu
-**menu(frame\* parent, std::string special_operation="none", bool start_logging=false, std::string logging_file_path="menu.log")**
+**menumenu(frame* parent, std::string special_operation="none", unsigned int lines_count=0, bool start_logging=false, std::string logging_file_path="menu.log")**
 ```
 Description:
 the constructor of the class responsible for adding the widget to a parent frame and initializing logging
@@ -27,6 +32,7 @@ the constructor of the class responsible for adding the widget to a parent frame
 Parameters:
 frame* parent - the frame that the menu should be placed in
 std::string special_operation - optional parameter used to define how the menu widget should be placed in the frame (leaving blank will result in the widget being placed to the right of the last widget, "new line" will result in the widget being placed below on a new line, and "merge" will result in the widget being placed below the last widget but still in the same row)
+unsigned int lines_count - number of items to be displayed in the menu at a time (no limit is set if lines_count equals 0)
 bool start_logging - if set to true, a log file will be created where logs from menu member functions will be listed
 std::string logging_file_path - set the absolute or relative path to the logging file (if not specified, the log file will be created as menu.log)
 ```
@@ -46,14 +52,40 @@ int - status code that is either DUPLICATE_ELEMENT or SUCCESS
 ```
 
 ---
-## set_curser
+## set_item_label
+**int set_item_label(std::string item, const std::string& label)**
+```
+Description:
+add a label to item in menu
+
+Parameters:
+std::string item - already existing item in the menu to add a label to
+const std::string& label - contents of the label to be added to the item
+
+Return value:
+int - status code that is either ELEMENT_NOT_FOUND or SUCCESS
+```
+
+---
+## set_cursor
 **void set_cursor(char cursor)**
 ```
 Description:
 set the character used to designate which menu item is highlighted
 
 Parameters:
-char curser - character that should be used to highlight elements in menu
+char cursor - character that should be used to highlight elements in menu
+```
+
+---
+## get_cursor
+**char get_cursor()**
+```
+Description:
+get the character used to designate which menu item is highlighted
+
+Return value:
+char - character that is being used to highlight elements in menu
 ```
 
 ---
@@ -84,6 +116,33 @@ int& up - ascii code defining keystroke to highlight item one row up
 int& down - ascii code defining keystroke to highlight item one row down
 ```
 
+---
+## set_separater_characters
+**void set_separater_characters(char horizontal_char, char vertical_char, char intersection_char, char endpoint_char)**
+```
+Description:
+set the characters being used to draw the boundaries between item and label elements in the menu
+
+Parameters:
+char horizontal_char - character being used to build the horizontal separaters between items and labels
+char vertical_char - character being used to build the vertical separaters between items and labels
+char intersection_char - character being used at the intersection of horizontal and separaters
+char endpoint_char - character being used at endpoints of the horizontal and vertical separaters
+```
+
+---
+## get_separater_characters
+**void get_separater_characters(char& horizontal_char, char& vertical_char, char& intersection_char, char& endpoint_char)**
+```
+Description:
+get the characters being used to draw the boundaries between item and label elements in the menu
+
+Parameters:
+char& horizontal_char - character being used to build the horizontal separaters between items and labels
+char& vertical_char - character being used to build the vertical separaters between items and labels
+char& intersection_char - character being used at the intersection of horizontal and separaters
+char& endpoint_char - character being used at endpoints of the horizontal and vertical separaters
+```
 ---
 ## get_selection
 **std::string get_selection()**
@@ -125,4 +184,15 @@ displays the latest state of the menu on the frame by only updating the menu and
 ```
 Description:
 updates the latest state of the menu to the frame
+```
+
+---
+## separate_items
+**void separate_items(bool separate)**
+```
+Description:
+enable or disable drawing separaters between items and labels
+
+Parameters:
+bool separate - enables drawing separaters when true and disables drawing separaters when false
 ```
