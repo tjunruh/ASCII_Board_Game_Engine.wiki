@@ -8,14 +8,14 @@ int getchar()
 void clear()
 std::string getline()
 void get_terminal_size(int& x, int& y)
-void get_curser_position(int& x, int& y)
-void hide_curser()
-void show_curser()
-void move_curser_up(unsigned int amount=1)
-void move_curser_down(unsigned int amount=1)
-void move_curser_right(unsigned int amount=1)
-void move_curser_left(unsigned int amount=1)
-void move_curser_to_position(unsigned int x, unsigned int y)
+void get_cursor_position(int& x, int& y)
+void hide_cursor()
+void show_cursor()
+void move_cursor_up(unsigned int amount=1)
+void move_cursor_down(unsigned int amount=1)
+void move_cursor_right(unsigned int amount=1)
+void move_cursor_left(unsigned int amount=1)
+void move_cursor_to_position(unsigned int x, unsigned int y)
 void set_color(int foreground, int background, bool bold = false)
 ```
 
@@ -31,7 +31,7 @@ ncurses_end()
 **void print(const std::string& output)**
 ```
 Description:
-prints to the terminal at whatever position the curser is at
+prints to the terminal at whatever position the cursor is at
 
 Parameters:
 const std::string& output - string to be printed
@@ -80,87 +80,87 @@ int& y - value populated with the height of the terminal
 ```
 
 ---
-## get_curser_position
-**void get_curser_position(int& x, int& y)**
+## get_cursor_position
+**void get_cursor_position(int& x, int& y)**
 ```
 Description:
-retrieves the curser's x and y position
+retrieves the cursor's x and y position
 
 Parameters:
-int& x - value populated with the x position of the curser
-int& y - value populated with the y position of the curser
+int& x - value populated with the x position of the cursor
+int& y - value populated with the y position of the cursor
 ```
 
 ---
-## hide_curser
-**void hide_curser()**
+## hide_cursor
+**void hide_cursor()**
 ```
 Description:
-hides the curser from view on the terminal
+hides the cursor from view on the terminal
 ```
 
 ---
-## show_curser
-**void show_curser()**
+## show_cursor
+**void show_cursor()**
 ```
 Description:
-make the curser visible on the terminal
+make the cursor visible on the terminal
 ```
 
 ---
-## move_curser_up
-**void move_curser_up(unsigned int amount=1)**
+## move_cursor_up
+**void move_cursor_up(unsigned int amount=1)**
 ```
 Description:
-moves the curser up by specified amount
+moves the cursor up by specified amount
 
 Parameters:
-unsigned int amount - number of positions the curser should move up (defaults to one if no parameter included)
+unsigned int amount - number of positions the cursor should move up (defaults to one if no parameter included)
 ```
 
 ---
-## move_curser_down
-**void move_curser_down(unsigned int amount=1)**
+## move_cursor_down
+**void move_cursor_down(unsigned int amount=1)**
 ```
 Description:
-moves the curser down by specified amount
+moves the cursor down by specified amount
 
 Parameters:
-unsigned int amount - number of positions the curser should move down (defaults to one if no parameter included)
+unsigned int amount - number of positions the cursor should move down (defaults to one if no parameter included)
 ```
 
 ---
-## move_curser_right
-**void move_curser_right(unsigned int amount=1)**
+## move_cursor_right
+**void move_cursor_right(unsigned int amount=1)**
 ```
 Description:
-moves the curser right by specified amount
+moves the cursor right by specified amount
 
 Parameters:
-unsigned int amount - number of positions the curser should move right (defaults to one if no parameter included)
+unsigned int amount - number of positions the cursor should move right (defaults to one if no parameter included)
 ```
 
 ---
-## move_curser_left
-**void move_curser_left(unsigned int amount=1)**
+## move_cursor_left
+**void move_cursor_left(unsigned int amount=1)**
 ```
 Description:
-moves the curser left by specified amount
+moves the cursor left by specified amount
 
 Parameters:
-unsigned int amount - number of positions the curser should move left (defaults to one if no parameter included)
+unsigned int amount - number of positions the cursor should move left (defaults to one if no parameter included)
 ```
 
 ---
-## move_curser_to_position
-**void move_curser_to_position(unsigned int x, unsigned int y)**
+## move_cursor_to_position
+**void move_cursor_to_position(unsigned int x, unsigned int y)**
 ```
 Description:
-moves the curser to specified position on the terminal
+moves the cursor to specified position on the terminal
 
 Parameters:
-int x - x position where the curser should be moved
-int y - y position where the curser should be moved
+int x - x position where the cursor should be moved
+int y - y position where the cursor should be moved
 ```
 
 ---
