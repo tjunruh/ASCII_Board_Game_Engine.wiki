@@ -170,7 +170,7 @@ bool enable - enables dec if true and disables dec if false
 ```
 
 ---
-## dec_enabled()
+## dec_enabled
 **bool dec_enabled()**
 ```
 Description:
