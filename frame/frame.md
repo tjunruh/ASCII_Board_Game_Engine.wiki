@@ -12,11 +12,9 @@ void set_coordinate_width_multiplier(float multiplier, int row, int column)
 float get_coordinate_width_multiplier(int row, int column)
 void set_spacer_character(char character)
 char get_spacer_character()
-void enable_dec()
-void disable_dec()
+void enable_dec(bool enable)
 bool dec_enabled()
-void enable_color()
-void disable_color()
+void enable_color(bool enable)
 bool color_enabled()
 void set_dec_format_characters(char horizontal_char, char vertical_char, char intersection_char, char endpoint_char)
 void get_dec_format_characters(char& horizontal_char, char& vertical_char, char& intersection_char, char& endpoint_char)
@@ -162,26 +160,35 @@ char - character used to draw vertical lines
 
 ---
 ## enable_dec
-**void enable_dec()**
+**void enable_dec(bool enable)**
 ```
 Description:
-enables dec line drawing characters to be interpreted on the terminal when frame or child widgets display
+enables or disables dec line drawing characters to be interpreted on the terminal when frame or child widgets display
+
+Parameters:
+bool enable - enables dec if true and disables dec if false
 ```
 
 ---
-## disable_dec
-**void disable_dec()**
+## dec_enabled()
+**bool dec_enabled()**
 ```
 Description:
-disables dec line drawing characters from being interpreted on the terminal when frame or child widgets display
+indicates if dec line drawing is enabled or disabled for frame and child widgets
+
+Return value:
+bool - true if dec is enabled and false if dec is disabled
 ```
 
 ---
 ## enable_color
-**void enable_color()**
+**void enable_color(bool enable)**
 ```
 Description:
-enables color to be rendered when frame or child widgets display (only ascii_board uses color)
+enables or disables color to be rendered when frame or child widgets display (only ascii_board uses color)
+
+Parameters:
+bool enable - enables color if true and disables color if false
 ```
 
 ---
@@ -189,7 +196,7 @@ enables color to be rendered when frame or child widgets display (only ascii_boa
 **void disable_color()**
 ```
 Description:
-disables colro from being rendered when frame or child widgets display (only ascii_board uses color)
+disables color from being rendered when frame or child widgets display (only ascii_board uses color)
 ```
 
 ---
