@@ -8,11 +8,11 @@ int append_item(std::string item)
 int set_item_label(std::string item, const std::string& label)
 void set_cursor(char cursor)
 char get_cursor()
-void set_controls(int select, int up, int down, int quit)
-void get_controls(int& select, int& up, int& down, int& quit)
+void set_controls(std::vector<int> select, int up, int down, int quit)
+void get_controls(std::vector<int>& select, int& up, int& down, int& quit)
 void set_separater_characters(char horizontal_char, char vertical_char, char intersection_char, char endpoint_char)
 void get_separater_characters(char& horizontal_char, char& vertical_char, char& intersection_char, char& endpoint_char)
-std::string get_selection()
+void get_selection(std::string& selection, int& key_stroke)
 void enable_quit()
 void disable_quit()
 void display()
@@ -90,13 +90,13 @@ char - character that is being used to highlight elements in menu
 
 ---
 ## set_controls
-**void set_controls(int select, int up, int down, int quit)**
+**void set_controls(std::vector<int> select, int up, int down, int quit)**
 ```
 Description:
 defines the buttons used to select menu items, move the highlight character up and down, and quit the menu without selecting an item
 
 Parameters:
-int select - ascii code defining keystroke to select an item
+std::vector<int> select - ascii code(s) defining keystroke to select an item
 int quit - ascii code defining keystroke to exit selection
 int up - ascii code defining keystroke to highlight item one row up
 int down - ascii code defining keystroke to highlight item one row down
@@ -104,13 +104,13 @@ int down - ascii code defining keystroke to highlight item one row down
 
 ---
 ## get_controls
-**void get_controls(int& select, int& up, int& down, int& quit)**
+**void get_controls(std::vector<int>& select, int& up, int& down, int& quit)**
 ```
 Description:
 get the buttons used to select menu items, move the highlight character up and down, and quit the menu without selecting an item
 
 Parameters:
-int& select - ascii code defining keystroke to select an item
+std::vector<int>& select - ascii code(s) defining keystroke to select an item
 int& quit - ascii code defining keystroke to exit selection
 int& up - ascii code defining keystroke to highlight item one row up
 int& down - ascii code defining keystroke to highlight item one row down
@@ -145,13 +145,14 @@ char& endpoint_char - character being used at endpoints of the horizontal and ve
 ```
 ---
 ## get_selection
-**std::string get_selection()**
+**void get_selection(std::string& selection, int& key_stroke)**
 ```
 Description:
-blocking function that allows the user to select a menu item and then returns the name of the item selected
+blocking function that allows the user to select a menu item and then reports the name of the item selected and the keystroke used to select it
 
-Return value:
-name of item selected (empty string returned if no item selected)
+Parameters:
+std::string& selection - item selected
+int& key_stroke - keystroke used to select item
 ```
 
 ---
