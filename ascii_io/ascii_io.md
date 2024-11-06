@@ -17,6 +17,7 @@ void move_cursor_right(unsigned int amount=1)
 void move_cursor_left(unsigned int amount=1)
 void move_cursor_to_position(unsigned int x, unsigned int y)
 void set_color(int foreground, int background, bool bold = false)
+std::string get_key_name(int key)
 ```
 
 For Linux, functions to start and end ncurses are provided:
@@ -174,6 +175,20 @@ Parameters:
 int foreground - integer code defining the foreground color (format_tools has values containing the color codes i.e. format_tools::black)
 int background - integer code defining the background color (format_tools has values containing the color codes i.e. format_tools::black)
 bool bold - makes the foreground brighter when set to true
+```
+
+---
+## get_key_name
+**std::string get_key_name(int key)**
+```
+Description:
+returns a string that is the name of the key represented by ascii code
+
+Parameters:
+int key - The ascii code of the key (it is best to use the ascii key codes defined in ascii_io)
+
+Return value:
+std::string - name of the ascii key
 ```
 
 ---

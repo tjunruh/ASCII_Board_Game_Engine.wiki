@@ -30,6 +30,7 @@ std::vector<content_format> fit_to_width(const std::vector<content_format>& cont
 std::vector<std::string> remove_newline_characters(std::vector<std::string> lines)
 std::vector<std::string> add_newline_characters(std::vector<std::string> lines)
 unsigned int get_first_line_length(const std::string& content)
+std::string get_color_name(int color)
 ```
 
 Structures provided in the format_tools namespace include:
@@ -461,6 +462,20 @@ const std::string& content - string to have the length of its first line calcula
 
 Return value:
 unsigned int - length of first line in string
+```
+
+---
+## get_color_name
+**std::string get_color_name(int color)**
+```
+Description:
+returns a string that is the name of a color code
+
+Parameters:
+int color - the color code of a color (it is best to use color codes defined in format_tools)
+
+Return value:
+std::string - name of the color
 ```
 
 ---
