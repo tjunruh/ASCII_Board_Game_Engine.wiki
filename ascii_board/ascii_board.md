@@ -468,7 +468,7 @@ const std::vector<format_tools::index_format& colors - vector of index_format st
 **void set_sub_configuration_color(std::string name_id, std::string value_match, const std::vector<format_tools::index_format>& colors)**
 ```
 Description:
-set the portion of a configuration identified by name_id and with a value that matches value_match
+set color on the portion of a configuration identified by name_id and with a value that matches value_match
 
 Parameters:
 std::string name_id - the name identifying the configuration to have its color set
