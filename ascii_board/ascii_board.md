@@ -30,6 +30,7 @@ void deactivate_configuration(std::string name_id)
 std::string load_configuration(std::string path)
 void load_configuration(std::string path, std::string name_id, int row, int column, char ignore_character)
 void load_configuration(std::string path, std::string name_id, int row, int column, char ignore_character, const std::vector<format_tools::index_format>& colors)
+void set_sub_configuration_color(std::string name_id, std::string value_match, const std::vector<format_tools::index_format>& colors)
 int get_number_of_columns()
 int get_number_of_rows()
 void display()
@@ -460,6 +461,19 @@ int row - row on the board where the configuration should apply (setting to -1 m
 int column - column on the board where the configuration should apply (setting to -1 makes configuration apply to all columns)
 char ignore_character - defines character in value that should be ignored: whatever is in the tile already at the indexes of ignore characters should remain unchanged
 const std::vector<format_tools::index_format& colors - vector of index_format structures providing the ability to change the foreground and background colors of tile beginning at specified index of the tile's string
+```
+
+---
+## set_sub_configuration_color
+**void set_sub_configuration_color(std::string name_id, std::string value_match, const std::vector<format_tools::index_format>& colors)**
+```
+Description:
+set the portion of a configuration identified by name_id and with a value that matches value_match
+
+Parameters:
+std::string name_id - the name identifying the configuration to have its color set
+std::string value_math - only portions of the configuration that have this value match will have their color set
+const std::vector<format_tools::index_format>& colors - colors to be set
 ```
 
 ---
