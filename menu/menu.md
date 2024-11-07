@@ -5,6 +5,8 @@ menu is a widget that displays options/items that can be selected by the user. N
 ```
 menu(frame* parent, std::string special_operation="none", unsigned int lines_count=0, bool start_logging=false, std::string logging_file_path="menu.log")
 int append_item(std::string item)
+int remove_item(std::string item)
+void remove_all_items()
 int set_item_label(std::string item, const std::string& label)
 void set_cursor(char cursor)
 char get_cursor()
@@ -49,6 +51,28 @@ std::string item - title of the item to be appended to the bottom of the menu
 
 Return value:
 int - status code that is either DUPLICATE_ELEMENT or SUCCESS
+```
+
+---
+## remove_item
+**int remove_item(std::string item)**
+```
+Description:
+removes item from menu
+
+Parameters:
+std::string item - item to remove from menu
+
+Return value:
+int - status code that is either ELEMENT_NOT_FOUND or SUCCESS
+```
+
+---
+## remove_all_items
+**void remove_all_items()**
+```
+Description:
+removes all items from menu
 ```
 
 ---
