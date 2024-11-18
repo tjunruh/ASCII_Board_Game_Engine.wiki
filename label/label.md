@@ -5,6 +5,8 @@ label is a widget that displays non-editable text that can be formatted and posi
 ```
 label(frame* parent, std::string special_operation = "none", bool start_logging=false, std::string logging_file_path="label.log")
 void set_output(const std::string& output)
+void set_colors(const std::vector<format_tools::index_format>& colors)
+std::vector<format_tools::index_format> get_colors()
 ```
 
 ---
@@ -32,4 +34,26 @@ sets the text inside the label
 
 Parameters:
 const std::string& output - text that should be displayed in the label
+```
+
+---
+## set_colors
+**void set_colors(const std::vector<format_tools::index_format>& colors)**
+```
+Description:
+sets colors of text in the label (color specified at index will continue until another color is specified and colors will not be set if index in color is less than zero or longer than the length of the text in the label)
+
+Parameters:
+const std::vector<format_tools::index_format>& colors - vector of colors to apply to text in the label (look at format_tools for reference to index_format structure)
+```
+
+---
+## get_colors
+**std::vector<format_tools::index_format> get_colors()**
+```
+Description:
+get colors currently being applied to text in label
+
+Return value:
+std::vector<format_tools::index_format> - colors currently being applied to text in label
 ```

@@ -31,6 +31,7 @@ std::vector<std::string> remove_newline_characters(std::vector<std::string> line
 std::vector<std::string> add_newline_characters(std::vector<std::string> lines)
 unsigned int get_first_line_length(const std::string& content)
 std::string get_color_name(int color)
+std::vector<index_format> shift_index(std::vector<index_format> index_colors, int shift_amount)
 ```
 
 Structures provided in the format_tools namespace include:
@@ -476,6 +477,21 @@ int color - the color code of a color (it is best to use color codes defined in 
 
 Return value:
 std::string - name of the color
+```
+
+---
+## shift_index
+**std::vector<index_format> shift_index(std::vector<index_format> index_colors, int shift_amount)**
+```
+Description:
+shifts index of all index_format structures in vector by specified amount
+
+Parameters:
+std::vector<index_format> index_colors - vector of index_format structures to have their indexes shifted by specified amount
+int shift_amount - amount to shift indexes (positive to shift right and negative to shift left)
+
+return value:
+std::vector<index_format> - vector of index_format structures that have had their indexes shifted
 ```
 
 ---

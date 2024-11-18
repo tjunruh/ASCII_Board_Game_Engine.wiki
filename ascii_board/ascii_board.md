@@ -20,6 +20,8 @@ void set_tile_character(int row, int column, char character, unsigned int charac
 std::string get_tile(int row, int column)
 char get_tile_character(int row, int column, unsigned int character_index)
 std::string get_board()
+std::vector<format_tools::index_format> get_colors()
+void get_board_and_colors(std::string& game_board, std::vector<format_tools::index_format>& colors)
 void add_configuration(board_configuration configuration)
 void add_configuration(std::string name_id, int row, int column, std::string value, char ignore_character)
 void add_configuration(std::string name_id, int row, int column, std::string value, char ignore_character, const std::vector<format_tools::index_format>& colors)
@@ -316,6 +318,29 @@ generates and then returns the board
 
 Return value:
 std::string - the board
+```
+
+---
+## get_colors
+**std::vector<format_tools::index_format> get_colors()**
+```
+Description:
+returns colors currently applied to the board
+
+Return value:
+std::vector<format_tools::index_format> - vector of all colors currently displayed on the board (look at format_tools for reference to index_format structure)
+```
+
+---
+## get_board_and_colors
+**void get_board_and_colors(std::string& game_board, std::vector<format_tools::index_format>& colors)**
+```
+Description:
+retrieves the board and colors at the same time
+
+Parameters:
+std::string& game_board - value to hold the returned board
+std::vector<format_tools::index_format>& colors - value to hold the returned colors currently applied to the board
 ```
 
 ---
