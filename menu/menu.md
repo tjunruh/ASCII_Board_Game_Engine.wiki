@@ -11,6 +11,8 @@ void set_lines_count(unsigned int lines_count)
 int set_item_label(std::string item, const std::string& label)
 void set_cursor(char cursor)
 char get_cursor()
+void set_cursor_line(unsigned int line)
+unsigned int get_cursor_line()
 void set_controls(std::vector<int> select, int up, int down, int quit)
 void get_controls(std::vector<int>& select, int& up, int& down, int& quit)
 void set_separater_characters(char horizontal_char, char vertical_char, char intersection_char, char endpoint_char)
@@ -122,6 +124,28 @@ get the character used to designate which menu item is highlighted
 
 Return value:
 char - character that is being used to highlight elements in menu
+```
+
+---
+## set_cursor_line
+**void set_cursor_line(unsigned int line)**
+```
+Description:
+set which line of the menu is selected (selected item will have cursor visibly placed beside it)
+
+Parameters:
+unsigned int line - line of menu to have cursor placed beside
+```
+
+---
+## get_cursor_line
+**unsigned int get_cursor_line()**
+```
+Description:
+returns the line of menu where the cursor is
+
+Return value:
+unsigned int - line of menu where the cursor is
 ```
 
 ---
