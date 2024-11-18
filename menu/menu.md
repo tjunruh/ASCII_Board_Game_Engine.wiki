@@ -7,6 +7,7 @@ menu(frame* parent, std::string special_operation="none", unsigned int lines_cou
 int append_item(std::string item)
 int remove_item(std::string item)
 void remove_all_items()
+void set_lines_count(unsigned int lines_count)
 int set_item_label(std::string item, const std::string& label)
 void set_cursor(char cursor)
 char get_cursor()
@@ -73,6 +74,17 @@ int - status code that is either ELEMENT_NOT_FOUND or SUCCESS
 ```
 Description:
 removes all items from menu
+```
+
+---
+## set_lines_count
+**void set_lines_count(unsigned int lines_count)**
+```
+Description:
+sets the maximum number of items displayed in the menu at once
+
+Parameters:
+unsigned int lines_count - maximum number of items displayed in the menu at once
 ```
 
 ---
