@@ -10,7 +10,7 @@ void set_vertical_border(char border)
 void set_horizontal_border(char border)
 void set_corner_border(char border)
 void set_highlight_character(char character)
-void add_border()
+void add_border(bool border)
 void refresh()
 void selectable()
 void unselectable()
@@ -132,10 +132,13 @@ char character - character that should be used to visually highlight the widget
 
 ---
 ## add_border
-**void add_border()**
+**void add_border(bool border)**
 ```
 Description:
-causes a border to be drawn about the widget when being displayed
+causes a border to be drawn about the widget when being displayed if set to true or causes the border to be removed if set to false
+
+Parameters:
+bool border - draws border around widget if set to true and removes border from widget if set to false
 ```
 
 ---
