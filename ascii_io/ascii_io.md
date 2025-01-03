@@ -3,6 +3,8 @@
 ascii_io includes functions providing the ability to perform input and output operations involving Windows and Linux consoles. Functions in the ascii_io namespace include:
 
 ```
+void ascii_engine_init()
+void ascii_engine_end()
 void print(const std::string& output)
 int getchar()
 void clear()
@@ -25,6 +27,22 @@ For Linux, functions to start and end ncurses are provided:
 ```
 ncurses_init()
 ncurses_end()
+```
+
+---
+## ascii_engine_init
+**void ascii_engine_init()**
+```
+Description:
+This function must be called at the beginning of the program to initialize ascii engine
+```
+
+---
+## ascii_engine_end
+**void ascii_engine_end()**
+```
+Description:
+This function must be called at the end of the program to properly shutdown ascii engine
 ```
 
 ---
