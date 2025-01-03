@@ -72,6 +72,13 @@ struct action_tile_board_section
 	int board_start_column = -1;
 	int board_stop_column = -1;
 };
+
+struct sub_tile_configuration
+{
+	std::string name_id = "";
+	std::string value = "";
+	char ignore_character = '\0';
+};
 	
 struct action_tile
 {
@@ -670,6 +677,19 @@ int board_start_row - the row in the '\n' separated string holding the board whe
 int board_stop_row - the row in the '\n' separated string holding the board where the tile ends
 int board_start_column - the column in the '\n' separated string holding the board where the tile begins
 int board_stop_column - the column in the '\n' separated string holding the board where the tile ends
+```
+
+## struct sub_tile_configuration
+```
+Values:
+std::string name_id = "";
+std::string value = "";
+char ignore_character = '\0';
+
+Value descriptions:
+std::string name_id - name of the configuration
+std::string value - actual string value of the configuration
+char ignore_character - character indicating locations in the value that are not set in the configuration
 ```
 
 ## struct action_tile
