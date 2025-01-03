@@ -65,17 +65,23 @@ struct board_configuration
 
 Member public structures provided by the ascii_board class include:
 ```
-struct action_tile
+struct action_tile_board_section
 {
-	int array_row = -1;
-	int array_column = -1;
 	int board_start_row = -1;
 	int board_stop_row = -1;
 	int board_start_column = -1;
 	int board_stop_column = -1;
+};
+	
+struct action_tile
+{
+	int array_row = -1;
+	int array_column = -1;
+	std::vector<action_tile_board_section> board_section;
 	std::string default_value = "";
 	std::string value = "";
 	std::vector<format_tools::index_format> colors;
+	std::vector<sub_tile_configuration> activated_configs;
 };
 ```
 
@@ -651,27 +657,38 @@ std::vector<tile_configuration> tile_configurations - vector of tile configurati
 ---
 # Member structure descriptions
 ---
+## struct action_tile_board_section
+```
+Values:
+int board_start_row = -1;
+int board_stop_row = -1;
+int board_start_column = -1;
+int board_stop_column = -1;
+
+Value descriptions:
+int board_start_row - the row in the '\n' separated string holding the board where the tile begins
+int board_stop_row - the row in the '\n' separated string holding the board where the tile ends
+int board_start_column - the column in the '\n' separated string holding the board where the tile begins
+int board_stop_column - the column in the '\n' separated string holding the board where the tile ends
+```
+
 ## struct action_tile
 ```
 Values:
 int array_row = -1;
 int array_column = -1;
-int board_start_row = -1;
-int board_stop_row = -1;
-int board_start_column = -1;
-int board_stop_column = -1;
+std::vector<action_tile_board_section> board_section;
 std::string default_value = "";
 std::string value = "";
 std::vector<format_tools::index_format> colors;
+std::vector<sub_tile_configuration> activated_configs;
 
 Value descriptions:
 int array_row - row index defining the position of the tile in the board
 int array_column - column index defining the position of the tile in the board
-int board_start_row - the row in the '\n' separated string holding the board where the tile begins
-int board_stop_row - the row in the '\n' separated string holding the board where the tile ends
-int board_start_column - the column in the '\n' separated string holding the board where the tile begins
-int board_stop_column - the column in the '\n' separated string holding the board where the tile ends
+std::vector<action_tile_board_section> board_section - vector of structures defining where the tile is located in the board string
 std::string default_value - the value of the tile when the board was first loaded from the configuration file
 std::string value - value that the tile is currently set to
 std::vector<format_tools::index_format> colors - vector of index_format structures defining the current foreground and background colors of tile
+std::vector<sub_tile_configuration> activated_configs - vector of structures stating what configurations are activated on the tile
 ```
