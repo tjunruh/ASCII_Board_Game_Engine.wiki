@@ -30,11 +30,13 @@ Passed: Array dimensions begin tag found.
 Passed: Array dimensions end tag found.
 Passed: Action tiles begin tag found.
 Passed: Action tiles end tag found.
+Passed: Lines of board are the same length.
 Passed: Parenthesis validation in dimension field.
 Passed: Parenthesis validation in action tiles field.
+Passed: Curley brackets validation in action tiles field.
 Passed: Correct number of parameters in dimension field parenthesis.
 Passed: Correct number of parameters in action tiles field parenthesis.
-Passed: Valid parameters in dimension filed.
+Passed: Valid parameters in dimension field.
 Passed: Valid parameters in action tiles field.
 Passed: Valid range using hyphen in action tiles field.
 Passed: Array dimensions valid.
