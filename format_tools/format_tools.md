@@ -353,7 +353,7 @@ int - index in vector of index_format structure with lowest index (the first occ
 
 ---
 ## get_min_format_index
-**int get_min_format_index(const std::vector<coordinate_format>& format_vec)**\
+**int get_min_format_index(const std::vector<coordinate_format>& format_vec)**
 ```
 Description:
 retrieves the vector index of coordinate_format structure within vector
