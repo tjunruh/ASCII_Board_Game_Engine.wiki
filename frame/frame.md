@@ -8,8 +8,6 @@ bool stale()
 void set_controls(int select, int quit, int up, int down, int left, int right)
 void get_controls(int& select, int& quit, int& up, int& down, int& left, int& right)
 int get_selection()
-void set_coordinate_width_multiplier(float multiplier, int row, int column)
-float get_coordinate_width_multiplier(int row, int column)
 void set_spacer_character(char character)
 char get_spacer_character()
 void enable_dec(bool enable)
@@ -106,34 +104,6 @@ blocking function that allows the user to select a widget and then returns the I
 
 Return value:
 int - ID of selected widget (-1 if none are selected)
-```
-
----
-## set_coordinate_width_multiplier
-**void set_coordinate_width_multiplier(float multiplier, int row, int column)**
-```
-Description:
-sets the width multiplier of widget located at specified row and column (widget must exist at coordinate, otherwise, the multiplier is discarded) 
-
-Parameters:
-float multiplier - used to determine the width of the widget as a percentage of the total terminal width (if there are three widgets in a row with multipliers of 1.0, 3.0, and 2.0, there widths would be 1/6, 3/6, and 2/6 of the total terminal width respectively)
-int row - row coordinate of widget in frame that should have its width multiplier set
-int column - column coordinate of widget in frame that should have its width multiplier set
-```
-
----
-## get_coordinate_width_multiplier
-**float get_coordinate_width_multiplier(int row, int column)**
-```
-Description:
-get the width multiplier of widget located at specified row and column
-
-Parameters:
-int row - row coordinate of widget in frame to retrieve width multiplier from
-int column - column coordinate of widget in frame to retrieve width multiplier from
-
-Return value:
-float - retrieved width multiplier (0.0 if widget is not found)
 ```
 
 ---

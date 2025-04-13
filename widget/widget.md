@@ -10,6 +10,7 @@ void set_vertical_border(char border)
 void set_horizontal_border(char border)
 void set_corner_border(char border)
 void set_highlight_character(char character)
+void set_width_multiplier(float multiplier)
 void add_border(bool border)
 void refresh()
 void selectable()
@@ -21,6 +22,7 @@ char get_vertical_border()
 char get_horizontal_border()
 char get_corner_border()
 char get_highlight_character()
+float get_width_multiplier()
 unsigned int get_width(bool include_spacing=false)
 unsigned int get_height(bool include_spacing=false)
 int get_x_origin()
@@ -128,6 +130,17 @@ defines the character used to indicate the widget is being highlighted by the us
 
 Parameters:
 char character - character that should be used to visually highlight the widget
+```
+
+---
+## set_width_multiplier
+**void set_width_multiplier(float multiplier)**
+```
+Description:
+sets the multiplier used to dynamically determine the widget's width
+
+Parameters:
+float multiplier - used to determine the width of the widget as a percentage of the total terminal width (if there are three widgets in a row with multipliers of 1.0, 3.0, and 2.0, there widths would be 1/6, 3/6, and 2/6 of the total terminal width respectively)
 ```
 
 ---
@@ -246,6 +259,17 @@ returns the character used to highlight the widget
 
 Return value:
 char - character that is being used to highlight the widget
+```
+
+---
+## get_width_multiplier()
+**float get_width_multiplier()**
+```
+Description:
+returns the multiplier used to dynamically determine the widget's width
+
+Return value:
+float - multiplier used to determine the width of the widget as a percentage of the total terminal width (if there are three widgets in a row with multipliers of 1.0, 3.0, and 2.0, there widths would be 1/6, 3/6, and 2/6 of the total terminal width respectively)
 ```
 
 ---
