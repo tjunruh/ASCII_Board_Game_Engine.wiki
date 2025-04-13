@@ -35,7 +35,7 @@ std::vector<std::string> add_newline_characters(std::vector<std::string> lines)
 unsigned int get_first_line_length(const std::string& content)
 std::string get_color_name(int color)
 std::vector<index_format> shift_index(std::vector<index_format> index_colors, int shift_amount)
-std::vector<index_format> build_color_for_value(std::string value, char ignore_character, int foreground_format, int background_format, bool bold, bool include_spaces = false)
+std::vector<index_format> build_color_for_value(const std::string& value, char ignore_character, int foreground_format, int background_format, bool bold, bool include_spaces = false)
 ```
 
 Structures provided in the format_tools namespace include:
@@ -546,13 +546,13 @@ std::vector<index_format> - vector of index_format structures that have had thei
 
 ---
 ## build_color_for_value
-**std::vector<index_format> build_color_for_value(std::string value, char ignore_character, int foreground_format, int background_format, bool bold, bool include_spaces = false)**
+**std::vector<index_format> build_color_for_value(const std::string& value, char ignore_character, int foreground_format, int background_format, bool bold, bool include_spaces = false)**
 ```
 Description:
 builds a vector of index_format structures that fit a string value exactly by placing the color only on characters in the value that are neither ignore characters nor spaces (the color will be applied to spaces also if include_spaces is set to true)
 
 Parameters:
-std::string value - string value to have a color fit to
+const std::string& value - string value to have a color fit to
 char ignore_character - character in the value indicating places where the color should not be applied
 int foreground_format - color code defining the color to be applied to the foreground
 int background_format - color code defining the color to be applied to the background
