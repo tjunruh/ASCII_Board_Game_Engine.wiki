@@ -3,11 +3,11 @@
 menu is a widget that displays options/items that can be selected by the user. Note that menu is derived from the **widget** base class so that the widget's public member functions also apply to menu. Public member functions of the **menu** class include:
 
 ```
-menu(frame* parent, std::string special_operation="none", unsigned int lines_count=0, bool start_logging=false, std::string logging_file_path="menu.log")
+menu(frame* parent, std::string special_operation="none", int lines_count=0, bool start_logging=false, std::string logging_file_path="menu.log")
 int append_item(std::string item)
 int remove_item(std::string item)
 void remove_all_items()
-void set_lines_count(unsigned int lines_count)
+void set_lines_count(int lines_count)
 int set_item_label(std::string item, const std::string& label)
 void set_cursor(char cursor)
 char get_cursor()
@@ -29,7 +29,7 @@ void separate_items(bool separate)
 # Function Descriptions
 ---
 ## menu
-**menu(frame\* parent, std::string special_operation="none", unsigned int lines_count=0, bool start_logging=false, std::string logging_file_path="menu.log")**
+**menu(frame\* parent, std::string special_operation="none", int lines_count=0, bool start_logging=false, std::string logging_file_path="menu.log")**
 ```
 Description:
 the constructor of the class responsible for adding the widget to a parent frame and initializing logging
@@ -37,7 +37,7 @@ the constructor of the class responsible for adding the widget to a parent frame
 Parameters:
 frame* parent - the frame that the menu should be placed in
 std::string special_operation - optional parameter used to define how the menu widget should be placed in the frame (leaving blank will result in the widget being placed to the right of the last widget, "new line" will result in the widget being placed below on a new line, and "merge" will result in the widget being placed below the last widget but still in the same row)
-unsigned int lines_count - number of items to be displayed in the menu at a time (no limit is set if lines_count equals 0)
+int lines_count - number of lines to be displayed in the menu at a time (if 0, there is no limit and if negative, the number of lines will be dynamically determined based on total number of lines in the console minus the negative value)
 bool start_logging - if set to true, a log file will be created where logs from menu member functions will be listed
 std::string logging_file_path - set the absolute or relative path to the logging file (if not specified, the log file will be created as menu.log)
 ```
@@ -80,10 +80,10 @@ removes all items from menu
 
 ---
 ## set_lines_count
-**void set_lines_count(unsigned int lines_count)**
+**void set_lines_count(int lines_count)**
 ```
 Description:
-sets the maximum number of items displayed in the menu at once
+sets the maximum number of lines displayed in the menu at once (if 0, there is no limit and if negative, the number of lines will be dynamically determined based on total number of lines in the console minus the negative value)
 
 Parameters:
 unsigned int lines_count - maximum number of items displayed in the menu at once
