@@ -3,7 +3,7 @@
 label is a widget that displays non-editable text that can be formatted and positioned within a frame. Note that label is derived from the **widget** base class so that the widget's public member functions also apply to label. Public member functions of the **label** class include:
 
 ```
-label(frame* parent, std::string special_operation = "none", bool start_logging=false, std::string logging_file_path="label.log")
+label(frame* parent, const std::string& special_operation = "none", bool start_logging=false, const std::string& logging_file_path="label.log")
 void set_output(const std::string& output)
 void set_colors(std::vector<format_tools::index_format> colors)
 std::vector<format_tools::index_format> get_colors()
@@ -13,7 +13,7 @@ std::vector<format_tools::index_format> get_colors()
 # Function Descriptions
 ---
 ## label
-**label(frame\* parent, std::string special_operation = "none", bool start_logging=false, std::string logging_file_path="label.log")**
+**label(frame\* parent, const std::string& special_operation = "none", bool start_logging=false, const std::string& logging_file_path="label.log")**
 ```
 Description:
 the constructor of the class responsible for adding the widget to a parent frame and initializing logging

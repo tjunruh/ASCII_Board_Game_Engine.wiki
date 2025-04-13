@@ -3,12 +3,12 @@
 menu is a widget that displays options/items that can be selected by the user. Note that menu is derived from the **widget** base class so that the widget's public member functions also apply to menu. Public member functions of the **menu** class include:
 
 ```
-menu(frame* parent, std::string special_operation="none", int lines_count=0, bool start_logging=false, std::string logging_file_path="menu.log")
-int append_item(std::string item)
-int remove_item(std::string item)
+menu(frame* parent, const std::string& special_operation="none", int lines_count=0, bool start_logging=false, const std::string& logging_file_path="menu.log")
+int append_item(const std::string& item)
+int remove_item(const std::string& item)
 void remove_all_items()
 void set_lines_count(int lines_count)
-int set_item_label(std::string item, const std::string& label)
+int set_item_label(const std::string& item, const std::string& label)
 void set_cursor(char cursor)
 char get_cursor()
 void set_cursor_line(unsigned int line)
@@ -29,28 +29,28 @@ void separate_items(bool separate)
 # Function Descriptions
 ---
 ## menu
-**menu(frame\* parent, std::string special_operation="none", int lines_count=0, bool start_logging=false, std::string logging_file_path="menu.log")**
+**menu(frame\* parent, const std::string& special_operation="none", int lines_count=0, bool start_logging=false, const std::string& logging_file_path="menu.log")**
 ```
 Description:
 the constructor of the class responsible for adding the widget to a parent frame and initializing logging
 
 Parameters:
 frame* parent - the frame that the menu should be placed in
-std::string special_operation - optional parameter used to define how the menu widget should be placed in the frame (leaving blank will result in the widget being placed to the right of the last widget, "new line" will result in the widget being placed below on a new line, and "merge" will result in the widget being placed below the last widget but still in the same row)
+const std::string& special_operation - optional parameter used to define how the menu widget should be placed in the frame (leaving blank will result in the widget being placed to the right of the last widget, "new line" will result in the widget being placed below on a new line, and "merge" will result in the widget being placed below the last widget but still in the same row)
 int lines_count - number of lines to be displayed in the menu at a time (if 0, there is no limit and if negative, the number of lines will be dynamically determined based on total number of lines in the console minus the negative value)
 bool start_logging - if set to true, a log file will be created where logs from menu member functions will be listed
-std::string logging_file_path - set the absolute or relative path to the logging file (if not specified, the log file will be created as menu.log)
+const std::string& logging_file_path - set the absolute or relative path to the logging file (if not specified, the log file will be created as menu.log)
 ```
 
 ---
 ## append_item
-**int append_item(std::string item)**
+**int append_item(const std::string& item)**
 ```
 Description:
 append item to the bottom of the menu
 
 Parameters:
-std::string item - title of the item to be appended to the bottom of the menu
+const std::string& item - title of the item to be appended to the bottom of the menu
 
 Return value:
 int - status code that is either DUPLICATE_ELEMENT or SUCCESS
@@ -58,13 +58,13 @@ int - status code that is either DUPLICATE_ELEMENT or SUCCESS
 
 ---
 ## remove_item
-**int remove_item(std::string item)**
+**int remove_item(const std::string& item)**
 ```
 Description:
 removes item from menu
 
 Parameters:
-std::string item - item to remove from menu
+const std::string& item - item to remove from menu
 
 Return value:
 int - status code that is either ELEMENT_NOT_FOUND or SUCCESS
@@ -91,13 +91,13 @@ unsigned int lines_count - maximum number of items displayed in the menu at once
 
 ---
 ## set_item_label
-**int set_item_label(std::string item, const std::string& label)**
+**int set_item_label(const std::string& item, const std::string& label)**
 ```
 Description:
 add a label to item in menu
 
 Parameters:
-std::string item - already existing item in the menu to add a label to
+const std::string& item - already existing item in the menu to add a label to
 const std::string& label - contents of the label to be added to the item
 
 Return value:

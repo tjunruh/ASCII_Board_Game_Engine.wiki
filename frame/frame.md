@@ -2,7 +2,7 @@
 
 frame is responsible for spacing widgets on the terminal and managing the data of all widgets. All widgets must have a parent frame. Public member functions of the frame class include:
 ```
-frame(bool start_logger=false, std::string logging_file_path="frame.log")
+frame(bool start_logger=false, const std::string& logging_file_path="frame.log")
 void display()
 bool stale()
 void set_controls(int select, int quit, int up, int down, int left, int right)
@@ -36,14 +36,14 @@ int reset_logging(const std::string& file_path)
 # Function Descriptions
 ---
 ## frame
-**frame(bool start_logger=false, std::string logging_file_path="frame.log")**
+**frame(bool start_logger=false, const std::string& logging_file_path="frame.log")**
 ```
 Description:
 the constructor of the class where debug logging can be started if desired
 
 Parameters:
 bool start_logger - starts debug logging if set to true
-logging_file_path - absolute or relative path to file that should hold logging content
+const std::string& logging_file_path - absolute or relative path to file that should hold logging content
 ```
 
 ---

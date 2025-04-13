@@ -3,7 +3,7 @@
 ascii_board is a widget that loads a board configuration and can be customized to configure each tile on the board as desired. Note that ascii_board is derived from the **widget** base class so that the widget's public member functions also apply to ascii_board. Public member functions of the **ascii_board** class include:
 
 ```
-ascii_board(frame* parent, std::string path, std::string name_id, std::string special_operation = "none", bool start_logging=false, std::string logging_file_path="ascii_board.log")
+ascii_board(frame* parent, const std::string& path, const std::string& name_id, const std::string& special_operation = "none", bool start_logging=false, const std::string& logging_file_path="ascii_board.log")
 void clear_tile(int row, int column)
 void clear_row(int row)
 void clear_column(int column)
@@ -14,25 +14,25 @@ std::string get_board()
 std::vector<format_tools::index_format> get_colors()
 void get_board_and_colors(std::string& game_board, std::vector<format_tools::index_format>& colors)
 void add_configuration(board_configuration configuration)
-void add_configuration(std::string name_id, int row, int column, std::string value, char ignore_character)
-void add_configuration(std::string name_id, int row, int column, std::string value, char ignore_character, const std::vector<format_tools::index_format>& colors)
-void activate_configuration(std::string name_id, int row, int column)
-void activate_configuration(std::string name_id)
-void deactivate_configuration(std::string name_id, int row, int column)
-void deactivate_configuration(std::string name_id)
-std::string load_configuration(std::string path)
-void load_configuration(std::string path, std::string name_id, int row, int column, char ignore_character)
-void load_configuration(std::string path, std::string name_id, int row, int column, char ignore_character, const std::vector<format_tools::index_format>& colors)
-void set_sub_configuration_color(std::string name_id, std::string value_match, const std::vector<format_tools::index_format>& colors)
+void add_configuration(const std::string& name_id, int row, int column, const std::string& value, char ignore_character)
+void add_configuration(const std::string& name_id, int row, int column, const std::string& value, char ignore_character, const std::vector<format_tools::index_format>& colors)
+void activate_configuration(const std::string& name_id, int row, int column)
+void activate_configuration(const std::string& name_id)
+void deactivate_configuration(const std::string& name_id, int row, int column)
+void deactivate_configuration(const std::string& name_id)
+std::string load_configuration(const std::string& path)
+void load_configuration(const std::string& path, const std::string& name_id, int row, int column, char ignore_character)
+void load_configuration(const std::string& path, const std::string& name_id, int row, int column, char ignore_character, const std::vector<format_tools::index_format>& colors)
+void set_sub_configuration_color(const std::string& name_id, const std::string& value_match, const std::vector<format_tools::index_format>& colors)
 int get_number_of_columns()
 int get_number_of_rows()
 void display()
 void sync()
 action_tile get_action_tile(int row, int column)
-bool configuration_activated(std::string name_id, int row, int column)
-void modify_configuration(std::string target_name_id, std::string modification_name_id)
-int load_board_translation(std::string name_id, std::string path)
-void use_translation(std::string name_id)
+bool configuration_activated(const std::string& name_id, int row, int column)
+void modify_configuration(const std::string& target_name_id, const std::string& modification_name_id)
+int load_board_translation(const std::string& name_id, const std::string& path)
+void use_translation(const std::string& name_id)
 ```
 
 Non-member structures provided in the header file include:
@@ -87,7 +87,7 @@ struct action_tile
 # Function Descriptions
 ---
 ## ascii_board
-**ascii_board(frame\* parent, std::string path, std::string name_id, std::string special_operation = "none", bool start_logging=false, std::string logging_file_path="ascii_board.log")**
+**ascii_board(frame\* parent, const std::string& path, const std::string& name_id, const std::string& special_operation = "none", bool start_logging=false, const std::string& logging_file_path="ascii_board.log")**
 
 ```
 Description:
@@ -95,11 +95,11 @@ the constructor of the class responsible for loading the board configuration, ad
 
 Parameters:
 frame* parent - the frame that the board should be placed in
-std::string path - absolute or relative path to the board configuration file (the board configuration file is generated using build_board_config
-std::string name_id - name to uniquely identify default board incase board translation are used
-std::string special_operation - optional parameter used to define how the ascii_board widget should be placed in the frame (leaving blank will result in the widget being placed to the right of the last widget, "new line" will result in the widget being placed below on a new line, and "merge" will result in the widget being placed below the last widget but still in the same row)
+const std::string& path - absolute or relative path to the board configuration file (the board configuration file is generated using build_board_config
+const std::string& name_id - name to uniquely identify default board incase board translation are used
+const std::string& special_operation - optional parameter used to define how the ascii_board widget should be placed in the frame (leaving blank will result in the widget being placed to the right of the last widget, "new line" will result in the widget being placed below on a new line, and "merge" will result in the widget being placed below the last widget but still in the same row)
 bool start_logging - if set to true, a log file will be created where logs from ascii_board member functions will be listed
-std::string logging_file_path - set the absolute or relative path to the logging file (if not specified, the log file will be created as ascii_board.log)
+const std::string& logging_file_path - set the absolute or relative path to the logging file (if not specified, the log file will be created as ascii_board.log)
 ```
 
 ---
@@ -230,99 +230,99 @@ board_configuration configuration - structure holding the board configuration's 
 
 ---
 ## add_configuration
-**void add_configuration(std::string name_id, int row, int column, std::string value, char ignore_character)**
+**void add_configuration(const std::string& name_id, int row, int column, const std::string& value, char ignore_character)**
 
 ```
 Description:
 adds board configuration as parameters to ascii_board's data
 
 Parameters:
-std::string name_id - name that also acts as the id of the configuration
+const std::string& name_id - name that also acts as the id of the configuration
 int row - row on the board where the configuration should apply (setting to -1 makes configuration apply to all rows)
 int column - column on the board where the configuration should apply (setting to -1 makes configuration apply to all columns)
-std::string value - value that board tile should be set to when configuration is activated
+const std::string& value - value that board tile should be set to when configuration is activated
 char ignore_character - defines character in value that should be ignored: whatever is in the tile already at the indexes of ignore characters should remain unchanged
 ```
 
 ---
 ## add_configuration
-**void add_configuration(std::string name_id, int row, int column, std::string value, char ignore_character, const std::vector<format_tools::index_format>& colors)**
+**void add_configuration(const std::string& name_id, int row, int column, const std::string& value, char ignore_character, const std::vector<format_tools::index_format>& colors)**
 
 ```
 Description:
 adds board configuration as parameters to ascii_board's data and includes colors in parameters
 
 Parameters:
-std::string name_id - name that also acts as the id of the configuration
+const std::string& name_id - name that also acts as the id of the configuration
 int row - row on the board where the configuration should apply (setting to -1 makes configuration apply to all rows)
 int column - column on the board where the configuration should apply (setting to -1 makes configuration apply to all columns)
-std::string value - value that board tile should be set to when configuration is activated
+const std::string& value - value that board tile should be set to when configuration is activated
 char ignore_character - defines character in value that should be ignored: whatever is in the tile already at the indexes of ignore characters should remain unchanged
 const std::vector<format_tools::index_format& colors - vector of index_format structures providing the ability to change the foreground and background colors of tile beginning at specified index of the tile's string
 ```
 
 ---
 ## activate_configuration
-**void activate_configuration(std::string name_id, int row, int column)**
+**void activate_configuration(const std::string& name_id, int row, int column)**
 
 ```
 Description:
 sets the board tile at specified row and column to value of configuration defined by name_id
 
 Parameters:
-std::string name_id - name that also acts as the id of the configuration
+const std::string& name_id - name that also acts as the id of the configuration
 int row - row on the board where the configuration should apply (setting to -1 makes configuration apply to all rows)
 int column - column on the board where the configuration should apply (setting to -1 makes configuration apply to all columns)
 ```
 
 ---
 ## activate_configuration
-**void activate_configuration(std::string name_id)**
+**void activate_configuration(const std::string& name_id)**
 
 ```
 Description:
 sets the board tiles everywhere where the configuration applies to value of configuration defined by name_id
 
 Parameters:
-std::string name_id - name that also acts as the id of the configuration
+const std::string& name_id - name that also acts as the id of the configuration
 ```
 
 ---
 ## deactivate_configuration
-**void deactivate_configuration(std::string name_id, int row, int column)**
+**void deactivate_configuration(const std::string& name_id, int row, int column)**
 
 ```
 Description:
 sets the board tile at specified row and column to default value except for character positions where the configuration value has ignore characters
 
 Parameters:
-std::string name_id - name that also acts as the id of the configuration
+const std::string& name_id - name that also acts as the id of the configuration
 int row - row on the board where the configuration should apply (setting to -1 makes configuration apply to all rows)
 int column - column on the board where the configuration should apply (setting to -1 makes configuration apply to all columns)
 ```
 
 ---
 ## deactivate_configuration
-**void deactivate_configuration(std::string name_id)**
+**void deactivate_configuration(const std::string& name_id)**
 
 ```
 Description:
 sets all board tiles to default value except for character positions where the configuration value has ignore characters
 
 Parameters:
-std::string name_id - name that also acts as the id of the configuration
+const std::string& name_id - name that also acts as the id of the configuration
 ```
 
 ---
 ## load_configuration
-**std::string load_configuration(std::string path)**
+**std::string load_configuration(const std::string& path)**
 
 ```
 Description:
 loads a configuration's value from a file at specified path
 
 Parameters:
-std::string path - absolute or relative path to the file containing a configuration's value
+const std::string& path - absolute or relative path to the file containing a configuration's value
 
 Return value:
 std::string - configuration's value loaded from file
@@ -330,15 +330,15 @@ std::string - configuration's value loaded from file
 
 ---
 ## load_configuration
-**void load_configuration(std::string path, std::string name_id, int row, int column, char ignore_character)**
+**void load_configuration(const std::string& path, const std::string& name_id, int row, int column, char ignore_character)**
 
 ```
 Description:
 loads a configuration's value from a file at specified path and immediatly adds the configuration using parameters into ascci_board's data
 
 Parameters:
-std::string path - absolute or relative path to the file containing a configuration's value
-std::string name_id - name that also acts as the id of the configuration
+const std::string& path - absolute or relative path to the file containing a configuration's value
+const std::string& name_id - name that also acts as the id of the configuration
 int row - row on the board where the configuration should apply (setting to -1 makes configuration apply to all rows)
 int column - column on the board where the configuration should apply (setting to -1 makes configuration apply to all columns)
 char ignore_character - defines character in value that should be ignored: whatever is in the tile already at the indexes of ignore characters should remain unchanged
@@ -346,15 +346,15 @@ char ignore_character - defines character in value that should be ignored: whate
 
 ---
 ## load_configuration
-**void load_configuration(std::string path, std::string name_id, int row, int column, char ignore_character, const std::vector<format_tools::index_format>& colors)**
+**void load_configuration(const std::string& path, const std::string& name_id, int row, int column, char ignore_character, const std::vector<format_tools::index_format>& colors)**
 
 ```
 Description:
 loads a configuration's value from a file at specified path and immediatly add the configuration using parameters into ascci_board's data and includes colors in parameters
 
 Parameters:
-std::string path - absolute or relative path to the file containing a configuration's value
-std::string name_id - name that also acts as the id of the configuration
+const std::string& path - absolute or relative path to the file containing a configuration's value
+const std::string& name_id - name that also acts as the id of the configuration
 int row - row on the board where the configuration should apply (setting to -1 makes configuration apply to all rows)
 int column - column on the board where the configuration should apply (setting to -1 makes configuration apply to all columns)
 char ignore_character - defines character in value that should be ignored: whatever is in the tile already at the indexes of ignore characters should remain unchanged
@@ -363,14 +363,14 @@ const std::vector<format_tools::index_format& colors - vector of index_format st
 
 ---
 ## set_sub_configuration_color
-**void set_sub_configuration_color(std::string name_id, std::string value_match, const std::vector<format_tools::index_format>& colors)**
+**void set_sub_configuration_color(const std::string& name_id, const std::string& value_match, const std::vector<format_tools::index_format>& colors)**
 ```
 Description:
 set color on the portion of a configuration identified by name_id and with a value that matches value_match
 
 Parameters:
-std::string name_id - the name identifying the configuration to have its color set
-std::string value_math - only portions of the configuration that have this value match will have their color set
+const std::string& name_id - the name identifying the configuration to have its color set
+const std::string& value_math - only portions of the configuration that have this value match will have their color set
 const std::vector<format_tools::index_format>& colors - colors to be set
 ```
 
@@ -431,14 +431,14 @@ int column - column coordinate where the action_tile data structure should be re
 
 ---
 ## configuration_activated
-**bool configuration_activated(std::string name_id, int row, int column)**
+**bool configuration_activated(const std::string& name_id, int row, int column)**
 
 ```
 Description:
 indicates if a configuration is activated on an action tile of the board (a configuration will only be considered activated if all characters in the configuration are found on the specified action tile)
 
 Parameters:
-std::string name_id - name of the configuration to look for on the action tile
+const std::string& name_id - name of the configuration to look for on the action tile
 int row - row coordinate of the action tile to look for the configuration
 int column - column coordinate of the action tile to look for the configuration
 
@@ -448,26 +448,26 @@ bool - true if configuration is activated and false if configuration is not acti
 
 ---
 ## modify_configuration
-**void modify_configuration(std::string target_name_id, std::string modification_name_id)**
+**void modify_configuration(const std::string& target_name_id, const std::string& modification_name_id)**
 ```
 Description:
 search for tiles where configurations identified by target_name_id are activated and activate configuration identified by modification_name_id on those action tiles (a configuration will only be considered activated if all characters in the configuration are found on the specified action tile)
 
 Parameters:
-std::string target_name_id - name of the configuration to be searched for where it is activated on the board
-std::string modification_name_id - name of the configuration to be activated on action tiles where the configuration identified by target_name_id is activated
+const std::string& target_name_id - name of the configuration to be searched for where it is activated on the board
+const std::string& modification_name_id - name of the configuration to be activated on action tiles where the configuration identified by target_name_id is activated
 ```
 
 ---
 ## load_board_translation
-**int load_board_translation(std::string name_id, std::string path)**
+**int load_board_translation(const std::string& name_id, const std::string& path)**
 ```
 Description:
 loads a board configuration from file at specified path and will be identified by name_id (translations are useful to display the board in different orientations so the board can be displayed for different player's views)
 
 Parameters:
-std::string name_id - name identifing the translation
-std::string path - absolute or relative path to the file containing a board configuration
+const std::string& name_id - name identifing the translation
+const std::string& path - absolute or relative path to the file containing a board configuration
 
 Return value:
 int - status that will be:
@@ -480,13 +480,13 @@ int - status that will be:
 
 ---
 ## use_translation
-**void use_translation(std::string name_id)**
+**void use_translation(const std::string& name_id)**
 ```
 Description:
 activates a loaded translation and moves action tiles as they are to be at new locations defined by the translation (translations are useful to display the board in different orientations so the board can be displayed for different player's views)
 
 Parameters:
-std::string name_id - name identifing the translation to be used
+const std::string& name_id - name identifing the translation to be used
 ```
 
 ---
