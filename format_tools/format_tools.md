@@ -36,6 +36,8 @@ unsigned int get_first_line_length(const std::string& content)
 std::string get_color_name(int color)
 std::vector<index_format> shift_index(std::vector<index_format> index_colors, int shift_amount)
 std::vector<index_format> build_color_for_value(const std::string& value, char ignore_character, int foreground_format, int background_format, bool bold, bool include_spaces = false)
+int get_color_line(const index_format& color, const std::vector<std::string>& lines)
+bool format_empty(const common_format& format)
 ```
 
 Structures provided in the format_tools namespace include:
@@ -561,6 +563,35 @@ bool include_spaces - will apply the color to spaces if set to true
 
 Return value:
 std::vector<index_format> - vector of index_format structures defining the color fit to the value
+```
+
+---
+## get_color_line
+**int get_color_line(const index_format& color, const std::vector<std::string>& lines)**
+```
+Description:
+returns the line number that the color is on
+
+Parameters:
+const index_format& color - color to have its line found
+const std::vector<std::string>& lines - lines to be analyzed to find the line the color is located on
+
+Return value:
+int - line the color is located on (-1 if the line could not be found)
+```
+
+---
+## format_empty
+**bool format_empty(const common_format& format)**
+```
+Description:
+indicates if the format is empty (default value) or not
+
+Parameters:
+const common_format& format - format to be analyzed and determined if it is empty or not
+
+Return value:
+bool - true if the format is empty and false if it is not empty
 ```
 
 ---
