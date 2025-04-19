@@ -203,6 +203,7 @@ char& vertical_char - character being used to build the vertical separaters betw
 char& intersection_char - character being used at the intersection of horizontal and separaters
 char& endpoint_char - character being used at endpoints of the horizontal and vertical separaters
 ```
+
 ---
 ## get_selection
 **void get_selection(std::string& selection, int& key_stroke)**
