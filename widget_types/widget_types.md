@@ -9,5 +9,4 @@ MENU = 2
 BOARD = 3
 LABEL = 4
 FRAME = 5
-SPACER = 6
 ```

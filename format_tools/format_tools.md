@@ -39,7 +39,7 @@ std::vector<index_format> shift_index(std::vector<index_format> index_colors, in
 std::vector<index_format> build_color_for_value(const std::string& value, char ignore_character, int foreground_format, int background_format, bool bold, bool include_spaces = false)
 int get_color_line(const index_format& color, const std::vector<std::string>& lines)
 bool format_empty(const common_format& format)
-unsigned int compres(unsigned int value, unsigned int compression, unsigned int& remainder)
+unsigned int compress(unsigned int value, unsigned int compression, unsigned int& remainder)
 unsigned int expand(unsigned int value, unsigned int expansion, unsigned int remainder)
 ```
 
