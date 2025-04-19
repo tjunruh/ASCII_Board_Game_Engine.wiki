@@ -34,6 +34,7 @@ int get_x_origin()
 int get_y_origin()
 int get_widget_type()
 std::string get_output()
+std::string get_displayed_output()
 std::string get_alignment()
 int start_logging(const std::string& file_path)
 void stop_logging()
@@ -406,6 +407,17 @@ returns text in the widget
 
 Return value:
 std::string - text inside widget
+```
+
+---
+## get_displayed_output
+**std::string get_displayed_output()**
+```
+Description:
+returns text currently being displayed in the widget
+
+Return value:
+std::string - only displayed text inside the widget
 ```
 
 ---
