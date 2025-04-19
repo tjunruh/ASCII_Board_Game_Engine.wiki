@@ -3,7 +3,7 @@
 ascii_board is a widget that loads a board configuration and can be customized to configure each tile on the board as desired. Note that ascii_board is derived from the **widget** base class so that the widget's public member functions also apply to ascii_board. Public member functions of the **ascii_board** class include:
 
 ```
-ascii_board(frame* parent, const std::string& path, const std::string& name_id, const std::string& special_operation = "none", bool start_logging=false, const std::string& logging_file_path="ascii_board.log")
+ascii_board(frame* parent, const std::string& path, const std::string& name_id, const std::string& special_operation = "none", int lines_count = 0, bool start_logging=false, const std::string& logging_file_path="ascii_board.log")
 void clear_tile(int row, int column)
 void clear_row(int row)
 void clear_column(int column)
@@ -27,12 +27,19 @@ void set_sub_configuration_color(const std::string& name_id, const std::string& 
 int get_number_of_columns()
 int get_number_of_rows()
 void display()
-void sync()
+void build()
 action_tile get_action_tile(int row, int column)
 bool configuration_activated(const std::string& name_id, int row, int column)
 void modify_configuration(const std::string& target_name_id, const std::string& modification_name_id)
 int load_board_translation(const std::string& name_id, const std::string& path)
 void use_translation(const std::string& name_id)
+void set_lines_count(int lines_count)
+void set_top_display_index(unsigned int index)
+void set_left_display_index(unsigned int index)
+void scroll_up(unsigned int amount=1)
+void scroll_down(unsigned int amount=1)
+void scroll_left(unsigned int amount=1)
+void scroll_right(unsigned int amount=1)
 ```
 
 Non-member structures provided in the header file include:
@@ -87,7 +94,7 @@ struct action_tile
 # Function Descriptions
 ---
 ## ascii_board
-**ascii_board(frame\* parent, const std::string& path, const std::string& name_id, const std::string& special_operation = "none", bool start_logging=false, const std::string& logging_file_path="ascii_board.log")**
+**ascii_board(frame\* parent, const std::string& path, const std::string& name_id, const std::string& special_operation = "none", int lines_count = 0, bool start_logging=false, const std::string& logging_file_path="ascii_board.log")**
 
 ```
 Description:
@@ -98,6 +105,7 @@ frame* parent - the frame that the board should be placed in
 const std::string& path - absolute or relative path to the board configuration file (the board configuration file is generated using build_board_config
 const std::string& name_id - name to uniquely identify default board incase board translation are used
 const std::string& special_operation - optional parameter used to define how the ascii_board widget should be placed in the frame (leaving blank will result in the widget being placed to the right of the last widget, "new line" will result in the widget being placed below on a new line, and "merge" will result in the widget being placed below the last widget but still in the same row)
+int lines_count - number of lines to be displayed in the console at a time (if 0, there is no limit and if negative, the number of lines will be dynamically determined based on total number of lines in the console minus the negative value)
 bool start_logging - if set to true, a log file will be created where logs from ascii_board member functions will be listed
 const std::string& logging_file_path - set the absolute or relative path to the logging file (if not specified, the log file will be created as ascii_board.log)
 ```
@@ -408,12 +416,11 @@ displays the latest state of the board on the frame by only updating the board a
 ```
 
 ---
-## sync
-**void sync()**
-
+## build
+**void build()**
 ```
 Description:
-updates the latest state of the board to the frame
+builds the board and updates the latest state of the board to the frame
 ```
 
 ---
@@ -487,6 +494,83 @@ activates a loaded translation and moves action tiles as they are to be at new l
 
 Parameters:
 const std::string& name_id - name identifing the translation to be used
+
+
+---
+## set_lines_count
+**void set_lines_count(int lines_count)**
+```
+Description:
+sets the maximum number of lines displayed in the console at once (if 0, there is no limit and if negative, the number of lines will be dynamically determined based on total number of lines in the console minus the negative value)
+
+Parameters:
+unsigned int lines_count - number of lines displayed in the console at once
+```
+
+---
+## set_top_display_index
+**void set_top_display_index(unsigned int index)**
+```
+Description:
+sets the index defining the top visible line of the board (will do nothing if the line index is larger than total lines in board minus displayable lines)
+
+Parameters:
+unsigned int index - index defining the top visible line of the board
+```
+
+---
+## set_left_display_index
+**void set_left_display_index(unsigned int index)**
+```
+Description:
+sets the index defining the left visible column of the board (will do nothing if the column index is larger than the total columns in the board minus displayable columns)
+
+Parameters:
+unsigned int index - index defining the left visible column of the board
+```
+
+---
+## scroll_up
+**void scroll_up(unsigned int amount=1)**
+```
+Description:
+programatically moves the board up specified amount of lines
+
+Parameters:
+unsigned int amount - number of lines to scroll up (will do nothing if it would otherwise scroll beyond top side of board)
+```
+
+---
+## scroll_down
+**void scroll_down(unsigned int amount=1)**
+```
+Description:
+programatically moves the board down specified amount of lines
+
+Parameters:
+unsigned int amount - number of lines to scroll down (will do nothing if it would otherwise scroll beyond bottom side of board)
+```
+
+---
+## scroll_left
+**void scroll_left(unsigned int amount=1)**
+```
+Description:
+programatically moves the board left specified amount of columns
+
+Parameters:
+unsigned int amount - number of columns to scroll left (will do nothing if it would otherwise scroll beyond left side of board)
+```
+
+---
+## scroll_right
+**void scroll_down(unsigned int amount=1)**
+```
+Description:
+programatically moves the board right specified amount of columns
+
+Parameters:
+unsigned int amount - number of columns to scroll right (will do nothing if it would otherwise scroll beyond right side of board)
 ```
 
 ---
