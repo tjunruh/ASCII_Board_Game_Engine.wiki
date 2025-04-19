@@ -3,17 +3,25 @@
 label is a widget that displays non-editable text that can be formatted and positioned within a frame. Note that label is derived from the **widget** base class so that the widget's public member functions also apply to label. Public member functions of the **label** class include:
 
 ```
-label(frame* parent, const std::string& special_operation = "none", bool start_logging=false, const std::string& logging_file_path="label.log")
+label(frame* parent, const std::string& special_operation = "none", unsigned int lines_count = 0, bool start_logging=false, const std::string& logging_file_path="label.log")
 void set_output(const std::string& output)
 void set_colors(std::vector<format_tools::index_format> colors)
 std::vector<format_tools::index_format> get_colors()
+std::vector<format_tools::index_format> get_displayed_colors()
+void display()
+void scroll()
+void scroll_up(unsigned int amount = 1, bool render = true)
+void scroll_down(unsigned int amount = 1, bool render = true)
+void set_controls(unsigned int up, unsigned int down, unsigned int quit)
+void get_controls(unsigned int& up, unsigned int& down, unsigned int& quit)
+void set_lines_count(unsigned int lines_count)
 ```
 
 ---
 # Function Descriptions
 ---
 ## label
-**label(frame\* parent, const std::string& special_operation = "none", bool start_logging=false, const std::string& logging_file_path="label.log")**
+**label(frame\* parent, const std::string& special_operation = "none", unsigned int lines_count = 0, bool start_logging=false, const std::string& logging_file_path="label.log")**
 ```
 Description:
 the constructor of the class responsible for adding the widget to a parent frame and initializing logging
@@ -21,6 +29,7 @@ the constructor of the class responsible for adding the widget to a parent frame
 Parameters:
 frame* parent - the frame that the label should be placed in
 std::string special_operation - optional parameter used to define how the label widget should be placed in the frame (leaving blank will result in the widget being placed to the right of the last widget, "new line" will result in the widget being placed below on a new line, and "merge" will result in the widget being placed below the last widget but still in the same row)
+unsigned int lines_count - optional parameter used to set number of lines in the label (there is no limit if set to 0)
 bool start_logging - if set to true, a log file will be created where logs from label member functions will be listed
 std::string logging_file_path - set the absolute or relative path to the logging file (if not specified, the log file will be created as label.log)
 ```
@@ -56,4 +65,92 @@ get colors currently being applied to text in label
 
 Return value:
 std::vector<format_tools::index_format> - colors currently being applied to text in label
+```
+
+---
+## get_displayed_colors
+**std::vector<format_tools::index_format> get_displayed_colors()**
+```
+Description:
+get only the colors currently being displayed on the text in the label
+
+Return value:
+std::vector<format_tools::index_format> - colors currently being displayed on the text in the label
+```
+
+---
+## display
+**void display()**
+```
+Description:
+displays the latest state of the label on the frame by only updating the label and not the entire frame
+```
+
+---
+## scroll
+**void scroll()**
+```
+Description:
+enables the user to have the label scroll up and down using the up and down keys
+```
+
+---
+## scroll_up
+**void scroll_up(unsigned int amount = 1, bool render = true)**
+```
+Description:
+programatically moves the label up specified amount of lines
+
+Parameters:
+unsigned int amount - number of lines to scroll up (will stop at 0 if too many)
+bool render - the scroll operation will immediately be rendered if true, otherwise it will not be drawn until the next display call
+```
+
+---
+## scroll_down
+**void scroll_down(unsigned int amount = 1, bool render = true)**
+```
+Description:
+programatically moves the label down specified amount of lines
+
+Parameters:
+unsigned int amount - number of lines to scroll down (will stop at number of lines in label if too many)
+bool render - the scroll operation will immediately be rendered if true, otherwise it will not be drawn until the next display call
+```
+
+---
+## set_controls
+**void set_controls(unsigned int up, unsigned int down, unsigned int quit)**
+```
+Description:
+defines the buttons used to scroll up and down, and quit scrolling the label
+
+Parameters:
+unsigned int up - ascii code defining keystroke to scroll up
+unsigned int down - ascii code defining keystroke to scroll down
+unsigned int quit - ascii code defining keystroke to exit label
+```
+
+---
+## get_controls
+**void get_controls(unsigned int& up, unsigned int& down, unsigned int& quit)**
+```
+Description:
+gets the buttons used to scroll up and down, and quit scrolling the label
+
+Parameters:
+unsigned int& up - ascii code defining keystroke to scroll up
+unsigned int& down - ascii code defining keystroke to scroll down
+unsigned int& quit - ascii code defining keystroke to exit label
+```
+
+---
+## set_lines_count
+**set_lines_count(unsigned int lines_count)**
+```
+Description:
+sets the number of lines in the label (there is no limit if set to 0)
+
+Parameters:
+unsigned int lines_count - number of lines in the label
 ```
