@@ -11,7 +11,10 @@ void set_horizontal_border(char border)
 void set_corner_border(char border)
 void set_highlight_character(char character)
 void set_width_multiplier(float multiplier)
+void set_spacing_width_multipliers(float left_multiplier, float right_multiplier)
+void set_border_spacing_width_multipliers(float left_multiplier, float right_multiplier)
 void add_border(bool border)
+void use_spacing_width_multipliers(bool use)
 void refresh()
 void selectable()
 void unselectable()
@@ -23,6 +26,8 @@ char get_horizontal_border()
 char get_corner_border()
 char get_highlight_character()
 float get_width_multiplier()
+void get_spacing_width_multipliers(float& left_multiplier, float& right_multiplier)
+void get_border_spacing_width_multipliers(float& left_multiplier, float& right_multiplier)
 unsigned int get_width(bool include_spacing=false)
 unsigned int get_height(bool include_spacing=false)
 int get_x_origin()
@@ -144,6 +149,30 @@ float multiplier - used to determine the width of the widget as a percentage of 
 ```
 
 ---
+## set_spacing_width_multipliers
+**void set_spacing_width_multipliers(float left_multiplier, float right_multiplier)**
+```
+Description:
+sets the multipliers used to dynamically determine the widget's left and right spacing width
+
+Parameters:
+float left_multiplier - used to determine the width of the widget's left spacing as a percent of the total terminal width (if there is only one widget in a row with left spacing multiplier, widget multiplier, and right spacing multiplier of 1.0, 3.0, and 2.0, there widths would be 1/6, 3/6, and 2/6 of the total terminal width respectively)
+float right_multiplier - used to determine the width of the widget's right spacing as a percent of the total terminal width (if there is only one widget in a row with left spacing multiplier, widget multiplier, and right spacing multiplier of 1.0, 3.0, and 2.0, there widths would be 1/6, 3/6, and 2/6 of the total terminal width respectively)
+```
+
+---
+## set_border_spacing_width_multipliers
+**void set_border_spacing_width_multipliers(float left_multiplier, float right_multiplier)**
+```
+Description:
+sets the multipliers used to dynamically determine the distance between the border and the left and right side of the widget (the mulipliers cannot be larger than the left and right spacing width multipliers)
+
+Parameters:
+float left_multiplier - used to determine the width of the widget's left spacing as a percent of the total terminal width (if the board multiplier is half of the spacing multiplier, the side border will be placed half way between the spacing width and the widget)
+float right_multiplier - used to determine the width of the widget's right spacing as a percent of the total terminal width (if the board multiplier is half of the spacing multiplier, the side border will be placed half way between the spacing width and the widget)
+```
+
+---
 ## add_border
 **void add_border(bool border)**
 ```
@@ -152,6 +181,17 @@ causes a border to be drawn about the widget when being displayed if set to true
 
 Parameters:
 bool border - draws border around widget if set to true and removes border from widget if set to false
+```
+
+---
+## use_spacing_width_multipliers
+**void use_spacing_width_multipliers(bool use)**
+```
+Description:
+causes width multipliers to be used for dynamically setting spacing width and border width instead of using constant values
+
+Parameters:
+bool use - width multipliers are used when set to true and constant spacing values are used when set to false
 ```
 
 ---
@@ -270,6 +310,30 @@ returns the multiplier used to dynamically determine the widget's width
 
 Return value:
 float - multiplier used to determine the width of the widget as a percentage of the total terminal width (if there are three widgets in a row with multipliers of 1.0, 3.0, and 2.0, there widths would be 1/6, 3/6, and 2/6 of the total terminal width respectively)
+```
+
+---
+## get_spacing_width_multipliers
+**void get_spacing_width_multipliers(float& left_multiplier, float& right_multiplier)**
+```
+Description:
+returns the multipliers used to dynamically determine the widget's left and right spacing
+
+Parameters:
+float& left_multiplier - used to determine the width of the widget's left spacing as a percent of the total terminal width (if there is only one widget in a row with left spacing multiplier, widget multiplier, and right spacing multiplier of 1.0, 3.0, and 2.0, there widths would be 1/6, 3/6, and 2/6 of the total terminal width respectively)
+float& right_multiplier - used to determine the width of the widget's right spacing as a percent of the total terminal width (if there is only one widget in a row with left spacing multiplier, widget multiplier, and right spacing multiplier of 1.0, 3.0, and 2.0, there widths would be 1/6, 3/6, and 2/6 of the total terminal width respectively)
+```
+
+---
+## get_border_spacing_width_multipliers
+**void get_border_spacing_width_multipliers(float& left_multiplier, float& right_multiplier)**
+```
+Description:
+returns the multipliers used to dynamically determine the distance between the border and the left or right side of the widget
+
+Parameters:
+float& left_multiplier - used to determine the width of the widget's left spacing as a percent of the total terminal width (if the board multiplier is half of the spacing multiplier, the side border will be placed half way between the spacing width and the widget)
+float& right_multiplier - used to determine the width of the widget's right spacing as a percent of the total terminal width (if the board multiplier is half of the spacing multiplier, the side border will be placed half way between the spacing width and the widget)
 ```
 
 ---
