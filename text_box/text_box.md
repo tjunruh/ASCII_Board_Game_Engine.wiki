@@ -8,6 +8,7 @@ unsigned int write()
 void set_max_characters(int characters)
 void clear()
 std::string get_text()
+void set_lines_count(unsigned int lines_count)
 ```
 
 ---
@@ -63,4 +64,15 @@ returns text that is in the text box
 
 Return value:
 std::string - text currently in the text box
+```
+
+---
+## set_lines_count
+**void set_lines_count(unsigned int lines_count)**
+```
+Description:
+sets the number of lines in the text box
+
+Parameters:
+unsigned int lines_count - number of lines in the text box
 ```
