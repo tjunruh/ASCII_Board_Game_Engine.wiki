@@ -28,6 +28,7 @@ std::vector<content_format> convert(std::vector<index_format> index_vec, const s
 std::vector<index_format> convert(const std::vector<coordinate_format>& coordinate_vec, int width)
 std::vector<coordinate_format> convert(const std::vector<index_format>& index_vec, const std::vector<std::string>& lines)
 std::vector<int> set_flags(std::vector<index_format>& index_colors, std::string& content, char flag)
+std::vector<std::string> remove_flags(const std::vector<index_format>& index_colors, std::vector<int> ignore_flags, std::vector<std::string> lines, char flag)
 void convert_flags(std::vector<coordinate_format>& coordinate_colors, const std::vector<index_format>& index_colors, std::vector<int> ignore_flags, std::vector<std::string>& lines, char flag)
 std::vector<content_format> fit_to_width(const std::vector<content_format>& content_vec, unsigned int width)
 std::vector<std::string> remove_newline_characters(std::vector<std::string> lines)
@@ -443,6 +444,22 @@ char flag - character to be used as flag injected into content string
 
 Return value:
 std::vector<int> - indexes where chosen flag character already existed in content string before having the flag character injected
+```
+
+---
+## remove_flags
+**std::vector<std::string> remove_flags(const std::vector<index_format>& index_colors, std::vector<int> ignore_flags, std::vector<std::string> lines, char flag)**
+```
+Description:
+remove flags characters injected by set_flags function
+
+Parameters:
+const std::vector<index_format>& index_colors - vector of index_format structures used to determine where flags should be removed and replaced with stored character
+std::vector<int> ignore_flags - indexes where chosen flag character already existed in content string before having the flag character injected (returned by set_flags function)
+char flag - character be understood as the flag character that should be removed
+
+Return value:
+std::vector<std::string> - processed lines with the flag character removed
 ```
 
 ---
