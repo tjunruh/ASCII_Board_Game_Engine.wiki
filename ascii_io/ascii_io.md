@@ -3,7 +3,7 @@
 ascii_io includes functions providing the ability to perform input and output operations involving Windows and Linux consoles. Functions in the ascii_io namespace include:
 
 ```
-void ascii_engine_init()
+void ascii_engine_init(bool maximize = false)
 void ascii_engine_end()
 void print(const std::string& output)
 int getchar()
@@ -13,7 +13,6 @@ void get_terminal_size(int& x, int& y)
 void get_cursor_position(int& x, int& y)
 void hide_cursor()
 void show_cursor()
-int maximize_terminal()
 void move_cursor_up(unsigned int amount=1)
 void move_cursor_down(unsigned int amount=1)
 void move_cursor_right(unsigned int amount=1)
@@ -32,10 +31,13 @@ ncurses_end()
 
 ---
 ## ascii_engine_init
-**void ascii_engine_init()**
+**void ascii_engine_init(bool maximize = false)**
 ```
 Description:
 This function must be called at the beginning of the program to initialize ascii engine
+
+Parameters:
+bool maximize - maximizes the terminal to fill the whole screen (wmctrl (sudo apt install wmctrl) or xdotool (sudo apt install xdotool) must be installed for it to work on Linux systems)
 ```
 
 ---
@@ -125,17 +127,6 @@ hides the cursor from view on the terminal
 ```
 Description:
 make the cursor visible on the terminal
-```
-
----
-## maximize_terminal
-**int maximize_terminal()**
-```
-Description:
-maximizes the terminal to fill the whole screen (wmctrl (sudo apt install wmctrl) or xdotool (sudo apt install xdotool) must be installed for it to work on Linux systems)
-
-Return value:
-int - 0 if success, otherwise it will be a number other than zero
 ```
 
 ---
