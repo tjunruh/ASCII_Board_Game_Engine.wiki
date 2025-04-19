@@ -39,6 +39,8 @@ std::vector<index_format> shift_index(std::vector<index_format> index_colors, in
 std::vector<index_format> build_color_for_value(const std::string& value, char ignore_character, int foreground_format, int background_format, bool bold, bool include_spaces = false)
 int get_color_line(const index_format& color, const std::vector<std::string>& lines)
 bool format_empty(const common_format& format)
+unsigned int compres(unsigned int value, unsigned int compression, unsigned int& remainder)
+unsigned int expand(unsigned int value, unsigned int expansion, unsigned int remainder)
 ```
 
 Structures provided in the format_tools namespace include:
@@ -609,6 +611,38 @@ const common_format& format - format to be analyzed and determined if it is empt
 
 Return value:
 bool - true if the format is empty and false if it is not empty
+```
+
+---
+## compress
+**unsigned int compress(unsigned int value, unsigned int compression, unsigned int& remainder)**
+```
+Description:
+divides value by compression amount and stores remainder
+
+Parameters:
+unsigned int value - value to be compressed
+unsigned int compression - variable to divide value by
+unsigned int& remainder - remainder resulting from dividing value by compression
+
+Return value:
+unsigned int - compressed value (input value divided by compression and rounded down)
+```
+
+---
+## expand
+**unsigned int expand(unsigned int value, unsigned int expansion, unsigned int remainder)**
+```
+Description:
+multiplis value by expansion and adds remainder
+
+Parameters:
+unsigned int value - value to be expanded
+unsigned int expansion - variable to multiply value by
+unsigned int remainder - remainder that should be added to value after multiplication
+
+Return value:
+unsigned int - expanded value (input value multiplied by expansion and added to remainder)
 ```
 
 ---
