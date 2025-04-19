@@ -18,6 +18,8 @@ void move_cursor_down(unsigned int amount=1)
 void move_cursor_right(unsigned int amount=1)
 void move_cursor_left(unsigned int amount=1)
 void move_cursor_to_position(unsigned int x, unsigned int y)
+int zoom_in(unsigned int amount=1)
+int zoom_out(unsigned int amount=1)
 void set_color(int foreground, int background, bool bold = false)
 std::string get_key_name(int key)
 ```
@@ -183,6 +185,34 @@ moves the cursor to specified position on the terminal
 Parameters:
 int x - x position where the cursor should be moved
 int y - y position where the cursor should be moved
+```
+
+---
+## zoom_in
+**int zoom_in(unsigned int amount=1)**
+```
+Description:
+makes characters in the terminal larger (xdotool (sudo apt install xdotool) must be installed for it to work on Linux systems)
+
+Parameters:
+unsigned int amount - controls how much larger the characters will get
+
+Return value:
+int - 0 upon success and a different number upon failure
+```
+
+---
+## zoom_out
+**int zoom_out(unsigned int amount=1)**
+```
+Description:
+makes characters in the terminal smaller (xdotool (sudo apt install xdotool) must be installed for it to work on Linux systems)
+
+Parameters:
+unsigned int amount - controls how much smaller the characters will get
+
+Return value:
+int - 0 upon succes and a different number upon failure
 ```
 
 ---
