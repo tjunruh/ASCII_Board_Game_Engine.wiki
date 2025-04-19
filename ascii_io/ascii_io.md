@@ -8,7 +8,6 @@ void ascii_engine_end()
 void print(const std::string& output)
 int getchar()
 void clear()
-std::string getline()
 void get_terminal_size(int& x, int& y)
 void get_cursor_position(int& x, int& y)
 void hide_cursor()
@@ -78,17 +77,6 @@ int - ascii value of the key pressed
 ```
 Description:
 clears the console
-```
-
----
-## getline
-**std::string getline()**
-```
-Description:
-blocks while user types and returns after the user presses enter
-
-return value:
-std::string - the string styped by the user before pressing enter
 ```
 
 ---
