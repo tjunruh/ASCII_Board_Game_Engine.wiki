@@ -13,6 +13,7 @@ void get_terminal_size(int& x, int& y)
 void get_cursor_position(int& x, int& y)
 void hide_cursor()
 void show_cursor()
+int maximize_terminal()
 void move_cursor_up(unsigned int amount=1)
 void move_cursor_down(unsigned int amount=1)
 void move_cursor_right(unsigned int amount=1)
@@ -124,6 +125,17 @@ hides the cursor from view on the terminal
 ```
 Description:
 make the cursor visible on the terminal
+```
+
+---
+## maximize_terminal
+**int maximize_terminal()**
+```
+Description:
+maximizes the terminal to fill the whole screen (wmctrl (sudo apt install wmctrl) or xdotool (sudo apt install xdotool) must be installed for it to work on Linux systems)
+
+Return value:
+int - 0 if success, otherwise it will be a number other than zero
 ```
 
 ---
