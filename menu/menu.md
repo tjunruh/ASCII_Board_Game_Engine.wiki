@@ -11,8 +11,8 @@ void set_lines_count(int lines_count)
 int set_item_label(const std::string& item, const std::string& label)
 void set_cursor(char cursor)
 char get_cursor()
-void set_cursor_line(unsigned int line)
-unsigned int get_cursor_line()
+void set_cursor_item(unsigned int item)
+unsigned int get_cursor_item()
 void set_controls(std::vector<int> select, int up, int down, int quit)
 void get_controls(std::vector<int>& select, int& up, int& down, int& quit)
 void set_separater_characters(char horizontal_char, char vertical_char, char intersection_char, char endpoint_char)
@@ -21,7 +21,7 @@ void get_selection(std::string& selection, int& key_stroke)
 void enable_quit()
 void disable_quit()
 void display()
-void sync()
+void build()
 void separate_items(bool separate)
 ```
 
@@ -127,25 +127,25 @@ char - character that is being used to highlight elements in menu
 ```
 
 ---
-## set_cursor_line
-**void set_cursor_line(unsigned int line)**
+## set_cursor_item
+**void set_cursor_item(unsigned int item)**
 ```
 Description:
-set which line of the menu is selected (selected item will have cursor visibly placed beside it)
+set which item of the menu is selected (selected item will have cursor visibly placed beside it)
 
 Parameters:
-unsigned int line - line of menu to have cursor placed beside
+unsigned int item - item of menu to have cursor placed beside
 ```
 
 ---
-## get_cursor_line
-**unsigned int get_cursor_line()**
+## get_cursor_item
+**unsigned int get_cursor_item()**
 ```
 Description:
-returns the line of menu where the cursor is
+returns the item of menu where the cursor is
 
 Return value:
-unsigned int - line of menu where the cursor is
+unsigned int - item of menu where the cursor is
 ```
 
 ---
@@ -240,11 +240,11 @@ displays the latest state of the menu on the frame by only updating the menu and
 ```
 
 ---
-## sync
-**void sync()**
+## build
+**void build()**
 ```
 Description:
-updates the latest state of the menu to the frame
+builds the menu and updates the latest state of the menu to the frame
 ```
 
 ---
