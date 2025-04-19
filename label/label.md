@@ -12,8 +12,8 @@ void display()
 void scroll()
 void scroll_up(unsigned int amount = 1, bool render = true)
 void scroll_down(unsigned int amount = 1, bool render = true)
-void set_controls(unsigned int up, unsigned int down, unsigned int quit)
-void get_controls(unsigned int& up, unsigned int& down, unsigned int& quit)
+void set_controls(int up, int down, int quit)
+void get_controls(int& up, int& down, int& quit)
 void set_lines_count(unsigned int lines_count)
 ```
 
@@ -120,28 +120,28 @@ bool render - the scroll operation will immediately be rendered if true, otherwi
 
 ---
 ## set_controls
-**void set_controls(unsigned int up, unsigned int down, unsigned int quit)**
+**void set_controls(int up, int down, int quit)**
 ```
 Description:
 defines the buttons used to scroll up and down, and quit scrolling the label
 
 Parameters:
-unsigned int up - ascii code defining keystroke to scroll up
-unsigned int down - ascii code defining keystroke to scroll down
-unsigned int quit - ascii code defining keystroke to exit label
+int up - ascii code defining keystroke to scroll up
+int down - ascii code defining keystroke to scroll down
+int quit - ascii code defining keystroke to exit label
 ```
 
 ---
 ## get_controls
-**void get_controls(unsigned int& up, unsigned int& down, unsigned int& quit)**
+**void get_controls(int& up, int& down, int& quit)**
 ```
 Description:
 gets the buttons used to scroll up and down, and quit scrolling the label
 
 Parameters:
-unsigned int& up - ascii code defining keystroke to scroll up
-unsigned int& down - ascii code defining keystroke to scroll down
-unsigned int& quit - ascii code defining keystroke to exit label
+int& up - ascii code defining keystroke to scroll up
+int& down - ascii code defining keystroke to scroll down
+int& quit - ascii code defining keystroke to exit label
 ```
 
 ---
