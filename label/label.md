@@ -39,7 +39,7 @@ std::string logging_file_path - set the absolute or relative path to the logging
 **void set_output(const std::string& output)**
 ```
 Description:
-sets the text inside the label
+sets the text inside the label (colors can be set by embedding color tags in the text (tags are listed at the bottom of this document))
 
 Parameters:
 const std::string& output - text that should be displayed in the label
@@ -153,4 +153,29 @@ sets the number of lines in the label (there is no limit if set to 0)
 
 Parameters:
 unsigned int lines_count - number of lines in the label
+```
+
+---
+# Color Tags
+---
+```
+<black_foreground>
+<red_foreground>
+<green_foreground>
+<yellow_foreground>
+<blue_foreground>
+<magenta_foreground>
+<cyan_foreground>
+<white_foreground>
+
+<black_background>
+<red_background>
+<green_background>
+<yellow_background>
+<blue_background>
+<magenta_background>
+<cyan_background>
+<white_background>
+
+<no_color>
 ```
