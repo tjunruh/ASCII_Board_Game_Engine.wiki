@@ -3,7 +3,7 @@
 label is a widget that displays non-editable text that can be formatted and positioned within a frame. Note that label is derived from the **widget** base class so that the widget's public member functions also apply to label. Public member functions of the **label** class include:
 
 ```
-label(frame* parent, const std::string& special_operation = "none", unsigned int lines_count = 0, bool start_logging=false, const std::string& logging_file_path="label.log")
+label(frame* parent, const std::string& special_operation = "none", int lines_count = 0, bool start_logging=false, const std::string& logging_file_path="label.log")
 void set_output(const std::string& output)
 void set_colors(std::vector<format_tools::index_format> colors)
 std::vector<format_tools::index_format> get_colors()
@@ -14,14 +14,14 @@ void scroll_up(unsigned int amount = 1, bool render = true)
 void scroll_down(unsigned int amount = 1, bool render = true)
 void set_controls(int up, int down, int quit)
 void get_controls(int& up, int& down, int& quit)
-void set_lines_count(unsigned int lines_count)
+void set_lines_count(int lines_count)
 ```
 
 ---
 # Function Descriptions
 ---
 ## label
-**label(frame\* parent, const std::string& special_operation = "none", unsigned int lines_count = 0, bool start_logging=false, const std::string& logging_file_path="label.log")**
+**label(frame\* parent, const std::string& special_operation = "none", int lines_count = 0, bool start_logging=false, const std::string& logging_file_path="label.log")**
 ```
 Description:
 the constructor of the class responsible for adding the widget to a parent frame and initializing logging
@@ -29,7 +29,7 @@ the constructor of the class responsible for adding the widget to a parent frame
 Parameters:
 frame* parent - the frame that the label should be placed in
 std::string special_operation - optional parameter used to define how the label widget should be placed in the frame (leaving blank will result in the widget being placed to the right of the last widget, "new line" will result in the widget being placed below on a new line, and "merge" will result in the widget being placed below the last widget but still in the same row)
-unsigned int lines_count - optional parameter used to set number of lines in the label (there is no limit if set to 0)
+int lines_count - optional parameter used to set number of lines in the label (if 0, there is no limit and if negative, the number of lines will be dynamically determined based on total number of lines in the console minus the negative value)
 bool start_logging - if set to true, a log file will be created where logs from label member functions will be listed
 std::string logging_file_path - set the absolute or relative path to the logging file (if not specified, the log file will be created as label.log)
 ```
@@ -146,13 +146,13 @@ int& quit - ascii code defining keystroke to exit label
 
 ---
 ## set_lines_count
-**set_lines_count(unsigned int lines_count)**
+**set_lines_count(int lines_count)**
 ```
 Description:
-sets the number of lines in the label (there is no limit if set to 0)
+sets the number of lines in the label
 
 Parameters:
-unsigned int lines_count - number of lines in the label
+int lines_count - number of lines in the label (if 0, there is no limit and if negative, the number of lines will be dynamically determined based on total number of lines in the console minus the negative value)
 ```
 
 ---
