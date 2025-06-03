@@ -494,7 +494,7 @@ activates a loaded translation and moves action tiles as they are to be at new l
 
 Parameters:
 const std::string& name_id - name identifing the translation to be used
-
+```
 
 ---
 ## set_lines_count
