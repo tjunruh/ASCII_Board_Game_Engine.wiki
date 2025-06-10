@@ -9,6 +9,7 @@ void clear_row(int row)
 void clear_column(int column)
 void clear_all()
 std::string get_tile(int row, int column)
+void set_tile(int row, int column, std::string value)
 char get_tile_character(int row, int column, unsigned int character_index)
 std::string get_board()
 std::vector<format_tools::index_format> get_colors()
@@ -170,6 +171,19 @@ int column - column coordinate of tile that should have its value returned
 
 Return value:
 std::string - value of the tile at specified coordinate
+```
+
+---
+## set_tile
+**set_tile(int row, int column, std::string value)**
+```
+Description:
+Sets the tile at row and column to value (value can be shorter than the size of the tile but not larger)(colors can be set by embedding color tags in the text (tags are listed at the bottom of format_tools documentation))
+
+Parameters:
+int row - row coordinate of tile that should have its value set
+int column - column coordinate of tile that should have its value set
+std::string - value that the tile should contain
 ```
 
 ---

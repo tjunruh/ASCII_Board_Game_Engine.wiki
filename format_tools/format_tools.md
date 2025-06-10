@@ -749,3 +749,28 @@ const std::string left_alignment_keyword = "left"
 const std::string center_alignment_keyword = "center"
 const std::string center_block_alignment_keyword = "center block"
 ```
+
+---
+# Color Tags
+---
+```
+<black_foreground>
+<red_foreground>
+<green_foreground>
+<yellow_foreground>
+<blue_foreground>
+<magenta_foreground>
+<cyan_foreground>
+<white_foreground>
+
+<black_background>
+<red_background>
+<green_background>
+<yellow_background>
+<blue_background>
+<magenta_background>
+<cyan_background>
+<white_background>
+
+<no_color>
+```
