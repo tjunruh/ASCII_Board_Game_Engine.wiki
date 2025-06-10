@@ -19,6 +19,7 @@ void move_cursor_left(unsigned int amount=1)
 void move_cursor_to_position(unsigned int x, unsigned int y)
 int zoom_in(unsigned int amount=1)
 int zoom_out(unsigned int amount=1)
+int zoom_to_level(int level)
 void set_color(int foreground, int background, bool bold = false)
 std::string get_key_name(int key)
 ```
@@ -200,7 +201,21 @@ Parameters:
 unsigned int amount - controls how much smaller the characters will get
 
 Return value:
-int - 0 upon succes and a different number upon failure
+int - 0 upon success and a different number upon failure
+```
+
+---
+## zoom_to_level
+**int zoom_to_level(int level)**
+```
+Description:
+zooms to desired level (0 is default, positive is zoomed in (larger characters), and negative is zoomed out (smaller characters))
+
+Parameters:
+int level - level to zoom to
+
+Return value:
+int - 0 upon success and a different number upon failure
 ```
 
 ---
