@@ -15,6 +15,7 @@ void scroll_down(unsigned int amount = 1, bool render = true)
 void set_controls(int up, int down, int quit)
 void get_controls(int& up, int& down, int& quit)
 void set_lines_count(int lines_count)
+void enable_word_wrap(bool enable)
 ```
 
 ---
@@ -153,4 +154,15 @@ sets the number of lines in the label
 
 Parameters:
 int lines_count - number of lines in the label (if 0, there is no limit and if negative, the number of lines will be dynamically determined based on total number of lines in the console minus the negative value)
+```
+
+---
+## enable_word_wrap
+**void enable_word_wrap(bool enable)**
+```
+Description:
+enables word wrap when set to true and sets the label to cut off lines instead when set to false (is set to true by default when the label widget is created)
+
+Parameters:
+bool enable - enables word wrap when set to true and disables it when set to false
 ```
