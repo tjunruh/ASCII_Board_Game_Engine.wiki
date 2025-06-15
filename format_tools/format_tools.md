@@ -16,16 +16,12 @@ std::string get_string(const std::vector<std::string>& lines)
 std::vector<std::string> remove_trailing_whitespace(const std::vector<std::string>& lines)
 void mask_string(std::string& new_string, const std::string& old_string)
 void remove_newline_characters(std::string& text)
-std::vector<index_format> sort(std::vector<index_format>& index_colors)
-std::vector<coordinate_format> sort(std::vector<coordinate_format>& coordinate_colors)
 int calculate_flag_number(const std::vector<index_format>& index_colors, int index)
 bool index_found(const std::vector<index_format>& index_colors, int index)
 std::vector<index_format> combine(const std::vector<index_format>& format_1, const std::vector<index_format>& format_2)
 bool present(const std::vector<index_format>& main_format, const std::vector<index_format>& check_format)
-int get_min_format_index(const std::vector<index_format>& format_vec)
-int get_min_format_index(const std::vector<coordinate_format>& format_vec)
 std::vector<content_format> convert(std::vector<index_format> index_vec, const std::string& content)
-std::vector<index_format> convert(const std::vector<coordinate_format>& coordinate_vec, int width)
+std::vector<index_format> convert(std::vector<coordinate_format> coordinate_vec, int width)
 std::vector<coordinate_format> convert(const std::vector<index_format>& index_vec, const std::vector<std::string>& lines)
 std::vector<int> set_flags(std::vector<index_format>& index_colors, std::string& content, char flag)
 std::vector<std::string> remove_flags(const std::vector<index_format>& index_colors, std::vector<int> ignore_flags, std::vector<std::string> lines, char flag)
@@ -272,34 +268,6 @@ std::string& text - string to have all '\n' characters removed from
 ```
 
 ---
-## sort
-**std::vector<index_format> sort(std::vector<index_format>& index_colors)**
-```
-Description:
-sort vector of index_format structures in order of index with indexes going from lowest to highest
-
-Parameters:
-std::vector<index_format>& index_colors - vector of index_format structures to be sorted
-
-Return value:
-std::vector<index_format> - vector of sorted index_format structures
-```
-
----
-## sort
-**std::vector<coordinate_format> sort(std::vector<coordinate_format>& coordinate_colors)**
-```
-Description:
-sort vector of coordinate_format structures in order of x - y coordinate going from lowest to highest
-
-Parameters:
-std::vector<coordinate_format>& coordinate_colors - vector of coordinate_format structures to be sorted
-
-Return value:
-std::vector<coordinate_format> - vector of sorted coordinate_format structures
-```
-
----
 ## calculate_flag_number
 **int calculate_flag_number(const std::vector<index_format>& index_colors, int index)**
 ```
@@ -360,34 +328,6 @@ bool - true if all elements from check_format are in main_format and false other
 ```
 
 ---
-## get_min_format_index
-**int get_min_format_index(const std::vector<index_format>& format_vec)**
-```
-Description:
-retrieves the vector index of index_format structure within vector
-
-Parameters:
-const std::vector<index_format>& format_vec - vector containing index_format structures to be analyzed
-
-Return value:
-int - index in vector of index_format structure with lowest index (the first occuring element with lowest index will be selected in the case of tie)
-```
-
----
-## get_min_format_index
-**int get_min_format_index(const std::vector<coordinate_format>& format_vec)**
-```
-Description:
-retrieves the vector index of coordinate_format structure within vector
-
-Parameters:
-const std::vector<coordinate_format>& format_vec - vector containing coordinate_format structures to be analyzed
-
-Return value:
-int - index in vector of coordinate_format structure with lowest x - y coordinate (the first occuring element with lowest index will be selected in the case of tie)
-```
-
----
 ## convert
 **std::vector<content_format> convert(std::vector<index_format> index_vec, const std::string& content)**
 ```
@@ -404,13 +344,13 @@ std::vector<content_format> - vector of content_format structures generated from
 
 ---
 ## convert
-**std::vector<index_format> convert(const std::vector<coordinate_format>& coordinate_vec, int width)**
+**std::vector<index_format> convert(std::vector<coordinate_format> coordinate_vec, int width)**
 ```
 Description:
 convert vector of coordinate_format structures into vector of index_format structures
 
 Parameters:
-const std::vector<coordinate_format>& coordinate_vec - vector of coordinate_format structures to be converted
+std::vector<coordinate_format> coordinate_vec - vector of coordinate_format structures to be converted
 int width - width of lines (used to accuratly convert two dimensional coordinates into one dimensional indexes (the assumption is made that all lines are of the same length))
 
 Return value:
