@@ -15,7 +15,6 @@ void set_spacing_width_multipliers(float left_multiplier, float right_multiplier
 void set_border_spacing_width_multipliers(float left_multiplier, float right_multiplier)
 void add_border(bool border)
 void use_spacing_width_multipliers(bool use)
-void refresh()
 void selectable()
 void unselectable()
 bool is_selectable()
@@ -193,14 +192,6 @@ causes width multipliers to be used for dynamically setting spacing width and bo
 
 Parameters:
 bool use - width multipliers are used when set to true and constant spacing values are used when set to false
-```
-
----
-## refresh
-**void refresh()**
-```
-Description:
-regenerates the entire frame and displays it
 ```
 
 ---
