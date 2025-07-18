@@ -8,8 +8,6 @@ bool stale()
 void set_controls(int select, int quit, int up, int down, int left, int right)
 void get_controls(int& select, int& quit, int& up, int& down, int& left, int& right)
 int get_selection()
-void set_spacer_character(char character)
-char get_spacer_character()
 void enable_dec(bool enable)
 bool dec_enabled()
 void enable_color(bool enable)
@@ -20,8 +18,7 @@ void set_default_background_color(int color)
 void set_default_foreground_color(int color)
 int get_default_background_color()
 int get_default_foreground_color()
-void use_fake_console_dimensions()
-void use_true_console_dimensions()
+void use_fake_console_dimensions(bool use)
 void set_fake_console_width(int width)
 void set_fake_console_height(int height)
 std::string get_frame_output()
@@ -104,28 +101,6 @@ blocking function that allows the user to select a widget and then returns the I
 
 Return value:
 int - ID of selected widget (-1 if none are selected)
-```
-
----
-## set_spacer_character
-**void set_spacer_character(char character)**
-```
-Description:
-sets the spacer character used to draw horizontal lines when a spacer is in a row by its self
-
-Parameters:
-char character - character used to draw vertical lines
-```
-
----
-## get_spacer_character
-**char get_spacer_character()**
-```
-Description:
-gets the spacer character used to draw horizontal lines when a spacer is in a row by its self
-
-Return value:
-char - character used to draw vertical lines
 ```
 
 ---
@@ -254,18 +229,13 @@ int - color code defining the default background color
 
 ---
 ## use_fake_console_dimensions
-**void use_fake_console_dimensions()**
+**void use_fake_console_dimensions(bool use)**
 ```
 Description:
-used for testing purposes to use fake console dimensions when no console exists
-```
+the frame can be configured to use console dimensions or fake dimensions to fit the frame content in
 
----
-## use_true_console_dimensions
-**void use_true_console_dimensions()**
-```
-Description:
-used to exit testing mode using fake console dimensions to instead use the dimensions of the actual console
+Parameters:
+bool use - fake dimensions will be use if true and the actual console dimensions will be used if false (false by default)
 ```
 
 ---
