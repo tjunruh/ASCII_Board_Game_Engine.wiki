@@ -24,11 +24,10 @@ void set_color(int foreground, int background, bool bold = false)
 std::string get_key_name(int key)
 ```
 
-For Linux, functions to start and end ncurses are provided:
+Linux specific functions:
 
 ```
-ncurses_init()
-ncurses_end()
+void guarantee_clear_on_next_display()
 ```
 
 ---
@@ -243,6 +242,16 @@ int key - The ascii code of the key (it is best to use the ascii key codes defin
 
 Return value:
 std::string - name of the ascii key
+```
+
+Linux specific functions:
+
+---
+## guarantee_clear_on_next_display
+**void guarantee_clear_on_next_display()**
+```
+Description:
+Use this function in cases (most likely where the terminal is zoomed out and a lot of text is being displayed) when a display call does not overwrite all of the previous frame
 ```
 
 ---
