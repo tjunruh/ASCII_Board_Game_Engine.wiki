@@ -428,7 +428,7 @@ int - number of columns in the board
 
 ---
 ## get_metadata
-**int get_metadata(int row, int column, const std::string& metadata_name, int& value)
+**int get_metadata(int row, int column, const std::string& metadata_name, int& value)**
 
 ```
 Description:
@@ -446,7 +446,7 @@ int - status (SUCCESS (0) if successful, INVALID_INDEX (4) if row or column spec
 
 ---
 ## get_metadata
-**int get_metadata(int row, int column, const std::string& metadata_name, float& value)
+**int get_metadata(int row, int column, const std::string& metadata_name, float& value)**
 
 ```
 Description:
@@ -464,7 +464,7 @@ int - status (SUCCESS (0) if successful, INVALID_INDEX (4) if row or column spec
 
 ---
 ## get_metadata
-**int get_metadata(int row, int column, const std::string& metadata_name, std::string& value)
+**int get_metadata(int row, int column, const std::string& metadata_name, std::string& value)**
 
 ```
 Description:
@@ -589,7 +589,7 @@ const std::string& modification_name_id - name of the configuration to be activa
 
 ---
 ## load_board_translation
-**int load_board_translation(const std::string& name_id, const std::string& path)**
+**int load_board_translation(const std::string& name_id, const std::string& path, bool load_metadata = false)**
 ```
 Description:
 loads a board configuration from file at specified path and will be identified by name_id (translations are useful to display the board in different orientations so the board can be displayed for different player's views)
@@ -597,6 +597,7 @@ loads a board configuration from file at specified path and will be identified b
 Parameters:
 const std::string& name_id - name identifing the translation
 const std::string& path - absolute or relative path to the file containing a board configuration
+bool load_metadata - will attempt to load metadata from the board config file if set to true, otherwise, metadata will not be loaded
 
 Return value:
 int - status that will be:
@@ -609,13 +610,14 @@ int - status that will be:
 
 ---
 ## use_translation
-**void use_translation(const std::string& name_id)**
+**void use_translation(const std::string& name_id, bool swap_metadata = false)**
 ```
 Description:
 activates a loaded translation and moves action tiles as they are to be at new locations defined by the translation (translations are useful to display the board in different orientations so the board can be displayed for different player's views)
 
 Parameters:
 const std::string& name_id - name identifing the translation to be used
+bool swap_metadata - will swap current metadata with the metadata of the new translation if true, otherwise, it will keep the current metadata
 ```
 
 ---

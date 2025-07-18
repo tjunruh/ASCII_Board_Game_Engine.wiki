@@ -15,7 +15,7 @@ You must include the following argument:
 [1] Path to text file containing config
 ```
 
-Look at build_board_config.md to create the board config file. An example of correct validation usage when metadata *is not* included in the config is:
+Look at build_board_config.md to create the board config file. An example of correct validation usage when metadata **is not** included in the config is:
 ```
 Windows:
 .\validate_board_config.exe demo_board_config.txt
@@ -48,7 +48,7 @@ Passed: Board dimensions valid.
 All validations passed.
 ```
 
-An example of correct validation usage when metadata *is* included in the config is:
+An example of correct validation usage when metadata **is** included in the config is:
 ```
 Windows:
 .\validate_board_config.exe demo_board_config.txt
