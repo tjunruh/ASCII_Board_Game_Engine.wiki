@@ -15,8 +15,7 @@ void set_spacing_width_multipliers(float left_multiplier, float right_multiplier
 void set_border_spacing_width_multipliers(float left_multiplier, float right_multiplier)
 void add_border(bool border)
 void use_spacing_width_multipliers(bool use)
-void selectable()
-void unselectable()
+void set_selectable(bool selectable)
 bool is_selectable()
 void get_spacing(int& top, int& bottom, int& left, int& right)
 void get_border_spacing(int& top, int& bottom, int& left, int& right)
@@ -195,19 +194,14 @@ bool use - width multipliers are used when set to true and constant spacing valu
 ```
 
 ---
-## selectable
-**void selectable()**
+## set_selectable
+**void set_selectable(bool selectable)**
 ```
 Description:
-enables the user to select the widget
-```
+enables or disables the user to select the widget
 
----
-## unselectable
-**void unselectable()**
-```
-Description:
-disables the user from being able to select the widget
+Parameters:
+bool selectable - enables the widget to be selectable by the user if true and disables the widget to be selectable by the user if false
 ```
 
 ---
