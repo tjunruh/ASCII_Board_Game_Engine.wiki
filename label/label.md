@@ -12,8 +12,10 @@ void display()
 void scroll()
 void scroll_up(unsigned int amount = 1, bool render = true)
 void scroll_down(unsigned int amount = 1, bool render = true)
-void set_controls(int up, int down, int quit)
-void get_controls(int& up, int& down, int& quit)
+void scroll_left(unsigned int amount = 1, bool render = true)
+void scroll_right(unsigned int amount = 1, bool render = true)
+void set_controls(int up, int down, int left, int right, int quit)
+void get_controls(int& up, int& down, int& left, int& right, int& quit)
 void set_lines_count(int lines_count)
 void enable_word_wrap(bool enable)
 ```
@@ -120,8 +122,32 @@ bool render - the scroll operation will immediately be rendered if true, otherwi
 ```
 
 ---
+## scroll_left
+**void scroll_left(unsigned int amount = 1, bool render = true)**
+```
+Description:
+programatically moves the label left specified amount of columns
+
+Parameters:
+unsigned int amount - number of columns to scroll left (will stop at 0 if too many)
+bool render - the scroll operation will immediately be rendered if true, otherwise it will not be drawn until the next display call
+```
+
+---
+## scroll_right
+**void scroll_right(unsigned int amount = 1, bool render = true)**
+```
+Description:
+programatically moves the label right specified amount of columns
+
+Parameters:
+unsigned int amount - number of columns to scroll right (will stop at number of columns in label if too many)
+bool render - the scroll operation will immediately be rendered if true, otherwise it will not be drawn until the next display call
+```
+
+---
 ## set_controls
-**void set_controls(int up, int down, int quit)**
+**void set_controls(int up, int down, int left, int right, int quit)**
 ```
 Description:
 defines the buttons used to scroll up and down, and quit scrolling the label
@@ -129,12 +155,14 @@ defines the buttons used to scroll up and down, and quit scrolling the label
 Parameters:
 int up - ascii code defining keystroke to scroll up
 int down - ascii code defining keystroke to scroll down
+int left - ascii code defining keystroke to scroll left
+int right - ascii code defining keystroke to scroll right
 int quit - ascii code defining keystroke to exit label
 ```
 
 ---
 ## get_controls
-**void get_controls(int& up, int& down, int& quit)**
+**void get_controls(int& up, int& down, int& left, int& right, int& quit)**
 ```
 Description:
 gets the buttons used to scroll up and down, and quit scrolling the label
@@ -142,6 +170,8 @@ gets the buttons used to scroll up and down, and quit scrolling the label
 Parameters:
 int& up - ascii code defining keystroke to scroll up
 int& down - ascii code defining keystroke to scroll down
+int& left - ascii code defining keystroke to scroll left
+int& right - ascii code defining keystroke to scroll right
 int& quit - ascii code defining keystroke to exit label
 ```
 
