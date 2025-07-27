@@ -8,7 +8,9 @@ int append_item(const std::string& item)
 int remove_item(const std::string& item)
 void remove_all_items()
 void set_lines_count(int lines_count)
-int set_item_label(const std::string& item, const std::string& label)
+int append_item_label(const std::string& item, const std::string& label)
+int set_item_label(const std::string& item, unsigned int column, const std::string& label)
+void use_top_row_as_heading(bool heading)
 void set_cursor(char cursor)
 char get_cursor()
 void set_cursor_index(unsigned int index)
@@ -101,11 +103,11 @@ unsigned int lines_count - maximum number of items displayed in the menu at once
 ```
 
 ---
-## set_item_label
-**int set_item_label(const std::string& item, const std::string& label)**
+## append_item_label
+**int append_item_label(const std::string& item, const std::string& label)**
 ```
 Description:
-add a label to item in menu
+add a label to item in menu by appending to right most side of the menu row
 
 Parameters:
 const std::string& item - already existing item in the menu to add a label to
@@ -113,6 +115,33 @@ const std::string& label - contents of the label to be added to the item
 
 Return value:
 int - status code that is either ELEMENT_NOT_FOUND or SUCCESS
+```
+
+---
+## set_item_label
+**int set_item_label(const std::string& item, unsigned int column, const std::string& label)**
+```
+Description:
+sets the label of item in menu at specified column posiiton of labels
+
+Parameters:
+const std::string& item - already existing item in the menu to set a label
+unsigned int column - column of row labels where the label should be set
+const std::string& label - contents of the label to be set
+
+Return value:
+int - status code that is either ELEMENT_NOT_FOUND or SUCCESS
+```
+
+---
+## use_top_row_as_heading
+**void use_top_row_as_heading(bool heading)**
+```
+Description:
+causes the top row of menu to be used as a heading or not (top row as heading means it cannot be selected and it will not be deleted when calling remove_all_items function)
+
+Parameters:
+bool heading - top row of menu will be used as heading when true and not used as heading when false (false is the default behavior)
 ```
 
 ---
