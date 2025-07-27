@@ -18,9 +18,9 @@ void move_cursor_down(unsigned int amount=1)
 void move_cursor_right(unsigned int amount=1)
 void move_cursor_left(unsigned int amount=1)
 void move_cursor_to_position(unsigned int x, unsigned int y)
-int zoom_in(unsigned int amount=1)
-int zoom_out(unsigned int amount=1)
-int zoom_to_level(int level)
+int zoom_in(unsigned int amount=1, unsigned int wait_milliseconds = 0)
+int zoom_out(unsigned int amount=1, unsigned int wait_milliseconds = 0)
+int zoom_to_level(int level, unsigned int wait_milliseconds = 0)
 void set_color(int foreground, int background, bool bold = false)
 std::string get_key_name(int key)
 ```
@@ -192,13 +192,14 @@ int y - y position where the cursor should be moved
 
 ---
 ## zoom_in
-**int zoom_in(unsigned int amount=1)**
+**int zoom_in(unsigned int amount=1, unsigned int wait_milliseconds = 0)**
 ```
 Description:
 makes characters in the terminal larger (xdotool (sudo apt install xdotool) must be installed for it to work on Linux systems)
 
 Parameters:
 unsigned int amount - controls how much larger the characters will get
+unsigned int wait_milliseconds - specifies amount of time in milliseconds to wait before moving on so as to allow the terminal some time to make the font size change
 
 Return value:
 int - 0 upon success and a different number upon failure
@@ -206,13 +207,14 @@ int - 0 upon success and a different number upon failure
 
 ---
 ## zoom_out
-**int zoom_out(unsigned int amount=1)**
+**int zoom_out(unsigned int amount=1, unsigned int wait_milliseconds = 0)**
 ```
 Description:
 makes characters in the terminal smaller (xdotool (sudo apt install xdotool) must be installed for it to work on Linux systems)
 
 Parameters:
 unsigned int amount - controls how much smaller the characters will get
+unsigned int wait_milliseconds - specifies amount of time in milliseconds to wait before moving on so as to allow the terminal some time to make the font size change
 
 Return value:
 int - 0 upon success and a different number upon failure
@@ -220,13 +222,14 @@ int - 0 upon success and a different number upon failure
 
 ---
 ## zoom_to_level
-**int zoom_to_level(int level)**
+**int zoom_to_level(int level, unsigned int wait_milliseconds = 0)**
 ```
 Description:
 zooms to desired level (0 is default, positive is zoomed in (larger characters), and negative is zoomed out (smaller characters))
 
 Parameters:
 int level - level to zoom to
+unsigned int wait_milliseconds - specifies amount of time in milliseconds to wait before moving on so as to allow the terminal some time to make the font size change
 
 Return value:
 int - 0 upon success and a different number upon failure
