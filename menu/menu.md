@@ -34,7 +34,7 @@ Structures provided in the menu class include:
 struct item_structure
 {
    std::string item = "";
-   std::string label = "";
+   std::vector<std::string> labels;
 };
 ```
 
@@ -324,9 +324,9 @@ std::vector<menu::item_structure> - vector containing menu data per row of menu
 ```
 Values:
 std::string item = ""
-std::string label = ""
+std::vector<std::string> labels
 
 Value descriptions:
 std::string item - item of menu for a particular row
-std::string label - label of menu for a particular row
+std::vector<std::string> labels - labels of menu for a particular row
 ```
