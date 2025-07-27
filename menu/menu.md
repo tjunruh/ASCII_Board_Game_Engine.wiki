@@ -16,6 +16,7 @@ char get_cursor()
 void set_cursor_index(unsigned int index)
 unsigned int get_cursor_index()
 menu::item_structure get_cursor_item_data()
+int get_item_label(const std::string& item, unsigned int column, std::string& label)
 void set_controls(std::vector<int> select, int up, int down, int left, int right, int quit)
 void get_controls(std::vector<int>& select, int& up, int& down, int& left, int& right, int& quit)
 void set_separater_characters(char horizontal_char, char vertical_char, char intersection_char, char endpoint_char)
@@ -198,6 +199,23 @@ returns all data in row of menu where the cursor is located
 
 Return value:
 menu::item_structure - data in row of menu where the cursor is located
+```
+
+---
+## get_item_label
+**int get_item_label(const std::string& item, unsigned int column, std::string& label)**
+
+```
+Description:
+retrieves the label of item at specified column
+
+Parameters:
+const std::string& item - already existing item in the menu to get the label contents of
+unsigned int column - column of row labels where the label should be retrieved
+std::string& label - will contain contents of the label if retrieved successfully
+
+Return value:
+int - status code that will be SUCCESS if successful, ELEMENT_NOT_FOUND if item does not exist, and INVALID_INDEX if column does not exist
 ```
 
 ---
