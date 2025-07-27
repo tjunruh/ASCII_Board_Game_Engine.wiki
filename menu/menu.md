@@ -18,8 +18,7 @@ void get_controls(std::vector<int>& select, int& up, int& down, int& quit)
 void set_separater_characters(char horizontal_char, char vertical_char, char intersection_char, char endpoint_char)
 void get_separater_characters(char& horizontal_char, char& vertical_char, char& intersection_char, char& endpoint_char)
 void get_selection(std::string& selection, int& key_stroke)
-void enable_quit()
-void disable_quit()
+void enable_quit(bool enable)
 void display()
 void build()
 void separate_items(bool separate)
@@ -229,18 +228,13 @@ int& key_stroke - keystroke used to select item
 
 ---
 ## enable_quit
-**void enable_quit()**
+**void enable_quit(bool enable)**
 ```
 Description:
-enables user to exit menu without selecting anything
-```
+enables or disables user to exit menu without selecting anything
 
----
-## disable_quit
-**void disable_quit()**
-```
-Description:
-disables user to exit menu without selecting anything
+Parameters:
+bool enable - will cause user to be able to exit the menu without selecting anthing if set to true, and will force the user to select something to exit the menu if set to false (false is the default behavior)
 ```
 
 ---
