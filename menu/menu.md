@@ -23,6 +23,17 @@ void disable_quit()
 void display()
 void build()
 void separate_items(bool separate)
+std::vector<menu::item_structure> get_menu_item_data()
+```
+
+Structures provided in the menu class include:
+
+```
+struct item_structure
+{
+   std::string item = "";
+   std::string label = "";
+};
 ```
 
 ---
@@ -257,4 +268,29 @@ enable or disable drawing separaters between items and labels
 
 Parameters:
 bool separate - enables drawing separaters when true and disables drawing separaters when false
+```
+
+---
+## get_menu_item_data
+**std::vector<menu::item_structure> get_menu_item_data()**
+```
+Description:
+returns all data in the menu
+
+Return value:
+std::vector<menu::item_structure> - vector containing menu data per row of menu
+```
+
+---
+# Structure descriptions
+---
+## item_structure
+```
+Values:
+std::string item = ""
+std::string label = ""
+
+Value descriptions:
+std::string item - item of menu for a particular row
+std::string label - label of menu for a particular row
 ```
