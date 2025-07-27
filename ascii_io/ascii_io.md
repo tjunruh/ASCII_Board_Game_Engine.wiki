@@ -7,6 +7,7 @@ void ascii_engine_init(bool maximize = false)
 void ascii_engine_end()
 void print(const std::string& output)
 int getchar()
+int wait_for_keystroke(std::vector<int> keystroke_options)
 void clear()
 void get_terminal_size(int& x, int& y)
 void get_cursor_position(int& x, int& y)
@@ -69,6 +70,20 @@ blocks until user presses a key and returns the ascii value of the key pressed
 
 return value:
 int - ascii value of the key pressed
+```
+
+---
+## wait_for_keystroke
+**int wait_for_keystroke(std::vector<int> keystroke_options)**
+```
+Description:
+blocks until user presses a key specified in keystroke_options
+
+Parameters:
+std::vector<int> keystroke_options - group of keystrokes that will break out of the block
+
+Return value:
+int - ascii value of the key that broke out of the block
 ```
 
 ---
