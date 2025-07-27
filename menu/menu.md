@@ -16,8 +16,8 @@ char get_cursor()
 void set_cursor_index(unsigned int index)
 unsigned int get_cursor_index()
 menu::item_structure get_cursor_item_data()
-void set_controls(std::vector<int> select, int up, int down, int quit)
-void get_controls(std::vector<int>& select, int& up, int& down, int& quit)
+void set_controls(std::vector<int> select, int up, int down, int left, int right, int quit)
+void get_controls(std::vector<int>& select, int& up, int& down, int& left, int& right, int& quit)
 void set_separater_characters(char horizontal_char, char vertical_char, char intersection_char, char endpoint_char)
 void get_separater_characters(char& horizontal_char, char& vertical_char, char& intersection_char, char& endpoint_char)
 void get_selection(std::string& selection, int& key_stroke)
@@ -202,16 +202,18 @@ menu::item_structure - data in row of menu where the cursor is located
 
 ---
 ## set_controls
-**void set_controls(std::vector<int> select, int up, int down, int quit)**
+**void set_controls(std::vector<int> select, int up, int down, int left, int right, int quit)**
 ```
 Description:
-defines the buttons used to select menu items, move the highlight character up and down, and quit the menu without selecting an item
+defines the buttons used to select menu items, move the highlight character up and down, scroll left and right if menu is larger than display space, and quit the menu without selecting an item
 
 Parameters:
 std::vector<int> select - ascii code(s) defining keystroke to select an item
 int quit - ascii code defining keystroke to exit selection
 int up - ascii code defining keystroke to highlight item one row up
 int down - ascii code defining keystroke to highlight item one row down
+int left - ascii code defining keystroke to scroll left
+int right - ascii code defining keystroke to scroll right
 ```
 
 ---
@@ -219,13 +221,15 @@ int down - ascii code defining keystroke to highlight item one row down
 **void get_controls(std::vector<int>& select, int& up, int& down, int& quit)**
 ```
 Description:
-get the buttons used to select menu items, move the highlight character up and down, and quit the menu without selecting an item
+get the buttons used to select menu items, move the highlight character up and down, scroll left and right if menu is larger than display space, and quit the menu without selecting an item
 
 Parameters:
 std::vector<int>& select - ascii code(s) defining keystroke to select an item
 int& quit - ascii code defining keystroke to exit selection
 int& up - ascii code defining keystroke to highlight item one row up
 int& down - ascii code defining keystroke to highlight item one row down
+int& left - ascii code defining keystroke to scroll left
+int& right - ascii code defining keystroke to scroll right
 ```
 
 ---
