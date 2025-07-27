@@ -11,8 +11,9 @@ void set_lines_count(int lines_count)
 int set_item_label(const std::string& item, const std::string& label)
 void set_cursor(char cursor)
 char get_cursor()
-void set_cursor_item(unsigned int item)
-unsigned int get_cursor_item()
+void set_cursor_index(unsigned int index)
+unsigned int get_cursor_index()
+menu::item_structure get_cursor_item_data()
 void set_controls(std::vector<int> select, int up, int down, int quit)
 void get_controls(std::vector<int>& select, int& up, int& down, int& quit)
 void set_separater_characters(char horizontal_char, char vertical_char, char intersection_char, char endpoint_char)
@@ -137,25 +138,37 @@ char - character that is being used to highlight elements in menu
 ```
 
 ---
-## set_cursor_item
-**void set_cursor_item(unsigned int item)**
+## set_cursor_index
+**void set_cursor_index(unsigned int index)**
 ```
 Description:
-set which item of the menu is selected (selected item will have cursor visibly placed beside it)
+set which item row index of the menu is selected (selected item will have cursor visibly placed beside it)
 
 Parameters:
-unsigned int item - item of menu to have cursor placed beside
+unsigned int index - item row index of menu to have cursor placed beside
 ```
 
 ---
-## get_cursor_item
-**unsigned int get_cursor_item()**
+## get_cursor_index
+**unsigned int get_cursor_index()**
 ```
 Description:
-returns the item of menu where the cursor is
+returns the item row index of menu where the cursor is
 
 Return value:
-unsigned int - item of menu where the cursor is
+unsigned int - item row index of menu where the cursor is
+```
+
+---
+## get_cursor_item_data()
+**menu::item_structure get_cursor_item_data()**
+
+```
+Description:
+returns all data in row of menu where the cursor is located
+
+Return value:
+menu::item_structure - data in row of menu where the cursor is located
 ```
 
 ---
