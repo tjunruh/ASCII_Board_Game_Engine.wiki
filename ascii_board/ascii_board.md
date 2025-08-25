@@ -47,6 +47,7 @@ void scroll_up(unsigned int amount=1)
 void scroll_down(unsigned int amount=1)
 void scroll_left(unsigned int amount=1)
 void scroll_right(unsigned int amount=1)
+void bring_tile_into_view(int row, int column, int top_padding = 0, int bottom_padding = 0, int left_padding = 0, int right_padding = 0)
 ```
 
 Non-member structures provided in the header file include:
@@ -695,6 +696,22 @@ programatically moves the board right specified amount of columns
 
 Parameters:
 unsigned int amount - number of columns to scroll right (will do nothing if it would otherwise scroll beyond right side of board)
+```
+
+---
+## bring_tile_into_view
+**void bring_tile_into_view(int row, int column, int top_padding = 0, int bottom_padding = 0, int left_padding = 0, int right_padding = 0)**
+```
+Description:
+Ensures that the tile specified by row and column will be visible next time the board is displayed assuming the board is large enough to display the tile completely
+
+Parameters:
+int row - row of tile that should be visible next time board is displayed
+int column - column of the tile that should be visible next time board is displayed
+int top_padding - minimum number of lines that should be shown above the tile
+int bottom_padding - minimum number of lines that should be shown below the tile
+int left_padding - minimum number of columns (characters) that should be displayed to the left of the tile
+int right_padding - minimum number of columns (characters) that should be displayed to the right of the tile
 ```
 
 ---
