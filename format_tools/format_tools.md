@@ -14,7 +14,6 @@ std::vector<std::string> get_lines(const std::string& output_string)
 std::vector<std::string> get_lines(const std::string& content, unsigned int width, unsigned int current_position=0)
 std::string get_string(const std::vector<std::string>& lines)
 std::vector<std::string> remove_trailing_whitespace(const std::vector<std::string>& lines)
-void mask_string(std::string& new_string, const std::string& old_string)
 void remove_newline_characters(std::string& text)
 int calculate_flag_number(const std::vector<index_format>& index_colors, int index)
 bool index_found(const std::vector<index_format>& index_colors, int index)
@@ -242,18 +241,6 @@ const std::vector<std::string>& lines - input lines to have trailing whitespace 
 
 Return value:
 std::vector<std::string> - vector removed of trailing whitespace
-```
-
----
-## mask_string
-**void mask_string(std::string& new_string, const std::string& old_string)**
-```
-Description:
-adds spaces to new_string where ever needed to cover old_string
-
-Parameters:
-std::string& new_string - string to be modified with whitespace to cover the space occupied by old_string
-const std::string& old_string - string to be covered by new_string
 ```
 
 ---
