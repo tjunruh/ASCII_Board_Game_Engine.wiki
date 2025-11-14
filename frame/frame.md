@@ -9,6 +9,7 @@ void set_controls(int select, int quit, int up, int down, int left, int right)
 void get_controls(int& select, int& quit, int& up, int& down, int& left, int& right)
 int get_selection()
 void enable_dec(bool enable)
+void use_light_dec_formatting(bool light_formatting)
 bool dec_enabled()
 void enable_color(bool enable)
 bool color_enabled()
@@ -112,6 +113,17 @@ enables or disables dec line drawing characters to be interpreted on the termina
 
 Parameters:
 bool enable - enables dec if true and disables dec if false
+```
+
+---
+## use_light_dec_formatting
+**void use_light_dec_formatting(bool light_formatting)**
+```
+Description:
+vertical characters will not be converted to dec lines when in light dec formatting mode to reduce render time (light formatting is disabled by default)
+
+Parameters:
+bool light_formatting - enables light dec formatting if true and disables light dec formatting if false (only applies if dec formatting is enabled with enable_dec function)
 ```
 
 ---
