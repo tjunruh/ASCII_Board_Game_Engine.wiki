@@ -17,6 +17,7 @@ void get_board_and_colors(std::string& game_board, std::vector<format_tools::ind
 void add_configuration(board_configuration configuration)
 void add_configuration(const std::string& name_id, int row, int column, const std::string& value, char ignore_character)
 void add_configuration(const std::string& name_id, int row, int column, const std::string& value, char ignore_character, const std::vector<format_tools::index_format>& colors)
+void add_configuration(const std::string& name_id, int row, int column, const std::string& value, char ignore_character, int foreground_format, int background_format, bool bold, bool include_spaces = false)
 void activate_configuration(const std::string& name_id, int row, int column)
 void activate_configuration(const std::string& name_id)
 void deactivate_configuration(const std::string& name_id, int row, int column)
@@ -24,6 +25,7 @@ void deactivate_configuration(const std::string& name_id)
 std::string load_configuration(const std::string& path)
 void load_configuration(const std::string& path, const std::string& name_id, int row, int column, char ignore_character)
 void load_configuration(const std::string& path, const std::string& name_id, int row, int column, char ignore_character, const std::vector<format_tools::index_format>& colors)
+void load_configuration(const std::string& path, const std::string& name_id, int row, int column, char ignore_character, int foreground_format, int background_format, bool bold, bool include_spaces = false)
 void set_sub_configuration_color(const std::string& name_id, const std::string& value_match, const std::vector<format_tools::index_format>& colors)
 int get_number_of_columns()
 int get_number_of_rows()
@@ -291,6 +293,26 @@ const std::vector<format_tools::index_format& colors - vector of index_format st
 ```
 
 ---
+## add_configuration
+**void add_configuration(const std::string& name_id, int row, int column, const std::string& value, char ignore_character, int foreground_format, int background_format, bool bold, bool include_spaces = false)**
+
+```
+Description:
+adds board configuration as parameters to ascii_board's data and includes an uniform color
+
+Parameters:
+const std::string& name_id - name that also acts as the id of the configuration
+int row - row on the board where the configuration should apply (setting to -1 makes configuration apply to all rows)
+int column - column on the board where the configuration should apply (setting to -1 makes configuration apply to all columns)
+const std::string& value - value that board tile should be set to when configuration is activated
+char ignore_character - defines character in value that should be ignored: whatever is in the tile already at the indexes of ignore characters should remain unchanged
+int foreground_format - color code defining the color to be applied to the foreground
+int background_format - color code defining the color to be applied to the background
+bool bold - makes the foreground be brighter if set to true
+bool include_spaces - will apply the color to spaces if set to true
+```
+
+---
 ## activate_configuration
 **void activate_configuration(const std::string& name_id, int row, int column)**
 
@@ -379,7 +401,7 @@ char ignore_character - defines character in value that should be ignored: whate
 
 ```
 Description:
-loads a configuration's value from a file at specified path and immediatly add the configuration using parameters into ascci_board's data and includes colors in parameters
+loads a configuration's value from a file at specified path and immediatly adds the configuration using parameters into ascci_board's data and includes colors in parameters
 
 Parameters:
 const std::string& path - absolute or relative path to the file containing a configuration's value
@@ -388,6 +410,26 @@ int row - row on the board where the configuration should apply (setting to -1 m
 int column - column on the board where the configuration should apply (setting to -1 makes configuration apply to all columns)
 char ignore_character - defines character in value that should be ignored: whatever is in the tile already at the indexes of ignore characters should remain unchanged
 const std::vector<format_tools::index_format& colors - vector of index_format structures providing the ability to change the foreground and background colors of tile beginning at specified index of the tile's string
+```
+
+---
+## load_configuration
+**void load_configuration(const std::string& path, const std::string& name_id, int row, int column, char ignore_character, int foreground_format, int background_format, bool bold, bool include_spaces = false)**
+
+```
+Description:
+loads a configuration's value from a file at specified path and immediatly adds the configuration using parameters into ascii_board's data and includes uniform color in parameters
+
+Parameters:
+const std::string& path - absolute or relative path to the file containing a configuration's value
+const std::string& name_id - name that also acts as the id of the configuration
+int row - row on the board where the configuration should apply (setting to -1 makes configuration apply to all rows)
+int column - column on the board where the configuration should apply (setting to -1 makes configuration apply to all columns)
+char ignore_character - defines character in value that should be ignored: whatever is in the tile already at the indexes of ignore characters should remain unchanged
+int foreground_format - color code defining the color to be applied to the foreground
+int background_format - color code defining the color to be applied to the background
+bool bold - makes the foreground be brighter if set to true
+bool include_spaces - will apply the color to spaces if set to true
 ```
 
 ---
