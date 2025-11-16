@@ -29,12 +29,6 @@ void load_configuration(const std::string& path, const std::string& name_id, int
 void set_sub_configuration_color(const std::string& name_id, const std::string& value_match, const std::vector<format_tools::index_format>& colors)
 int get_number_of_columns()
 int get_number_of_rows()
-int get_metadata(int row, int column, const std::string& metadata_name, int& value)
-int get_metadata(int row, int column, const std::string& metadata_name, float& value)
-int get_metadata(int row, int column, const std::string& metadata_name, std::string& value)
-int get_metadata(const std::string& metadata_name, int& value)
-int get_metadata(const std::string& metadata_name, float& value)
-int get_metadata(const std::string& metadata_name, std::string& value)
 void display()
 void build()
 action_tile get_action_tile(int row, int column)
@@ -50,6 +44,7 @@ void scroll_down(unsigned int amount=1)
 void scroll_left(unsigned int amount=1)
 void scroll_right(unsigned int amount=1)
 void bring_tile_into_view(int row, int column, int top_padding = 0, int bottom_padding = 0, int left_padding = 0, int right_padding = 0)
+board_metadata* get_metadata();
 ```
 
 Non-member structures provided in the header file include:
@@ -470,108 +465,6 @@ int - number of columns in the board
 ```
 
 ---
-## get_metadata
-**int get_metadata(int row, int column, const std::string& metadata_name, int& value)**
-
-```
-Description:
-populates value with integer tile metadata value identified by row, column, and metadata_name
-
-Parameters:
-int row - row of tile the metadata defines
-int column - column of the tile the metadata defines
-const std::string& metadata_name - name of the metadata parameter
-int& value - contains the metadata value if the function is executed successfully
-
-Return value:
-int - status (SUCCESS (0) if successful, INVALID_INDEX (4) if row or column specified do not exist, and ELEMENT_NOT_FOUND (3) if metadata_name does not exist)
-```
-
----
-## get_metadata
-**int get_metadata(int row, int column, const std::string& metadata_name, float& value)**
-
-```
-Description:
-populates value with float tile metadata value identified by row, column, and metadata_name
-
-Parameters:
-int row - row of tile the metadata defines
-int column - column of the tile the metadata defines
-const std::string& metadata_name - name of the metadata parameter
-float& value - contains the metadata value if the function is executed successfully
-
-Return value:
-int - status (SUCCESS (0) if successful, INVALID_INDEX (4) if row or column specified do not exist, and ELEMENT_NOT_FOUND (3) if metadata_name does not exist)
-```
-
----
-## get_metadata
-**int get_metadata(int row, int column, const std::string& metadata_name, std::string& value)**
-
-```
-Description:
-populates value with string tile metadata value identified by row, column, and metadata_name
-
-Parameters:
-int row - row of tile the metadata defines
-int column - column of the tile the metadata defines
-const std::string& metadata_name - name of the metadata parameter
-std::string& value - contains the metadata value if the function is executed successfully
-
-Return value:
-int - status (SUCCESS (0) if successful, INVALID_INDEX (4) if row or column specified do not exist, and ELEMENT_NOT_FOUND (3) if metadata_name does not exist)
-```
-
----
-## get_metadata
-**int get_metadata(const std::string& metadata_name, int& value)**
-
-```
-Description:
-populates value with integer map metadata value identified by metadata_name
-
-Parameters:
-const std::string& metadata_name - name of the metadata parameter
-int& value - contains the metadata value if the function is executed successfully
-
-Return value:
-int - status (SUCCESS (0) if successful and ELEMENT_NOT_FOUND (3) if metadata_name does not exist)
-```
-
----
-## get_metadata
-**int get_metadata(const std::string& metadata_name, float& value)**
-
-```
-Description:
-populates value with float map metadata value identified by metadata_name
-
-Parameters:
-const std::string& metadata_name - name of the metadata parameter
-float& value - contains the metadata value if the function is executed successfully
-
-Return value:
-int - status (SUCCESS (0) if successful and ELEMENT_NOT_FOUND (3) if metadata_name does not exist)
-```
-
----
-## get_metadata
-**int get_metadata(const std::string& metadata_name, std::string& value)**
-
-```
-Description:
-populates value with std::string map metadata value identified by metadata_name
-
-Parameters:
-const std::string& metadata_name - name of the metadata parameter
-std::string& value - contains the metadata value if the function is executed successfully
-
-Return value:
-int - status (SUCCESS (0) if successful and ELEMENT_NOT_FOUND (3) if metadata_name does not exist)
-```
-
----
 ## display
 **void display()**
 
@@ -757,7 +650,18 @@ int right_padding - minimum number of columns (characters) that should be displa
 ```
 
 ---
-# Non-member structure descriptions
+## get_metadata
+**board_metadata\* get_metadata()**
+```
+Description:
+returns board metadata object pointer to access board metadata loaded from board config
+
+Retrun value:
+board_metadata* - board metadata object containing all metadata loaded from board config and updated when new config is loaded
+```
+
+---
+# Non-member Structure Descriptions
 ---
 ## struct tile_configuration
 ```
@@ -789,7 +693,7 @@ std::vector<tile_configuration> tile_configurations - vector of tile configurati
 ```
 
 ---
-# Member structure descriptions
+# Member Structure Descriptions
 ---
 ## struct action_tile_board_section
 ```
