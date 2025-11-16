@@ -1,6 +1,6 @@
 # board_metadata API
 
-board_metadata is a object that contains data that is mapped to a tile of the board or mapped globally to the entire board. Metadata can be both set and retrieved. When ascii_board loads a board config, and metadata in the config will be loaded into a board_metadata object. A pointer to the board_metadata object can then be retrieved from ascii_board.
+board_metadata is an object that contains data that is mapped to a tile of the board or mapped globally to the entire board. Metadata can be both set and retrieved. When ascii_board loads a board config, metadata in the config will be loaded into a board_metadata object. A pointer to the board_metadata object can then be retrieved from ascii_board. If a project using ASCII_Board_Game_Engine needs to migrate to a different graphics engine, but the logic should be retained, the board metadata object can be exported by executing the export_metadata.sh script from linux command line or Git Bash on Windows. The .cpp and .h files needed for the metadata object will be in the exported_metadata folder at the top level of this repository.
 
 ```
 int get_int_metadata(int row, int column, const std::string& name)
@@ -33,7 +33,7 @@ returns integer tile metadata value identified by row, column, and name
 Parameters:
 int row - row of tile the metadata defines
 int column - column of the tile the metadata defines
-const std::string& metadata_name - name of the metadata parameter
+const std::string& name - name of the metadata parameter
 
 Return value:
 int - integer metadata
@@ -50,7 +50,7 @@ returns float tile metadata value identified by row, column, and name
 Parameters:
 int row - row of tile the metadata defines
 int column - column of the tile the metadata defines
-const std::string& metadata_name - name of the metadata parameter
+const std::string& name - name of the metadata parameter
 
 Return value:
 float - float metadata
