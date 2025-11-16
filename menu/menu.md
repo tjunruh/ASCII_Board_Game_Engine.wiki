@@ -18,6 +18,7 @@ unsigned int get_cursor_index()
 menu::item_structure get_cursor_item_data()
 int get_item_label(const std::string& item, unsigned int column, std::string& label)
 void set_controls(std::vector<int> select, int up, int down, int left, int right, int quit)
+void set_controls(controls* centralized_controls)
 void get_controls(std::vector<int>& select, int& up, int& down, int& left, int& right, int& quit)
 void set_separater_characters(char horizontal_char, char vertical_char, char intersection_char, char endpoint_char)
 void get_separater_characters(char& horizontal_char, char& vertical_char, char& intersection_char, char& endpoint_char)
@@ -232,6 +233,14 @@ int up - ascii code defining keystroke to highlight item one row up
 int down - ascii code defining keystroke to highlight item one row down
 int left - ascii code defining keystroke to scroll left
 int right - ascii code defining keystroke to scroll right
+```
+
+---
+## set_controls
+**void set_controls(controls\* centralized_controls)**
+```
+Description:
+set controls by providing a pointer to a controls object (up, down, left, right, and quit controls will be defined by controls object using the control_names defined in the control_names namespace. select defined by setting select_keys with set_select_keys controls member function)
 ```
 
 ---

@@ -7,6 +7,7 @@ void display()
 bool stale()
 void set_controls(int select, int quit, int up, int down, int left, int right)
 void get_controls(int& select, int& quit, int& up, int& down, int& left, int& right)
+void set_controls(controls* centralized_controls)
 int get_selection()
 void enable_dec(bool enable)
 void use_light_dec_formatting(bool light_formatting)
@@ -75,6 +76,17 @@ int up - ascii code defining keystroke to highlight widget one row up
 int down - ascii code defining keystroke to highlight widget one row down
 int left - ascii code defining keystroke to highlight widget one column left
 int right - ascii code defining keystroke to highlight widget one column right
+```
+
+---
+## set_controls
+**void set_controls(controls\* centralized_controls)**
+```
+Description:
+set controls by providing a pointer to a controls object (up, down, left, right, quit, and select controls will be defined by controls object using the control_names defined in the control_names namespace)
+
+Parameters:
+controls* centralized_controls - pointer to controls object
 ```
 
 ---

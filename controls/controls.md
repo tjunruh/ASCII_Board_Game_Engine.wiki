@@ -4,10 +4,14 @@ controls is an object that maps a control name to an ascii code and can save a c
 
 ```
 int bind(const std::string& control_name, const int key)
+void force_bind(const std::string& control_name, const int key)
 int unbind(const std::string& control_name)
 int get_key(const std::string& control_name)
 int load_controls(const std::string& file_path)
 int save_controls(const std::string& file_path)
+void set_select_keys(const std::vector<int>& select_keys)
+std::vector<int> get_select_keys()
+bool key_in_select_keys(const int key)
 ```
 
 ---
@@ -25,6 +29,17 @@ const int key - ascii code to be bound to control_name identifier
 
 Return value:
 int - status code that will be SUCCESS if binding is successful or DUPLICATE_ELEMENT if control_name already exists
+```
+
+## force_bind
+**void force_bind(const std::string& control_name, const int key)**
+```
+Description:
+maps an ascii code representing a keyboard stroke to be idnetified by a name (will overwrite binding if one control_name already exists)
+
+Parameters:
+const std::string& control_name - name to be used to identify the ascii code
+const int key - ascii code to be bound to control_name identifier
 ```
 
 ---
@@ -81,4 +96,50 @@ const std::string& file_path - absolute or relative path to file that should con
 
 Return value:
 int - status code that will be SUCCESS if saving to file is successful and INVALID_PATH if the file cannot be saved
+```
+
+---
+## set_select_keys
+**void set_select_keys(const std::vector<int>& select_keys)**
+```
+Description:
+used to define multiple keys for selection in frame and widgets
+
+Parameters:
+consts std::vector<int>& select_keys - vector containing selection keys
+```
+
+---
+## get_select_keys
+**std::vector<int> get_select_keys()**
+```
+Description:
+returns vector containing selection keys
+
+Return value:
+std::vector<int> - vector containg selection keys
+```
+
+---
+##
+**bool key_in_select_keys(const int key)**
+```
+Description:
+used to determine if a key is a selection key
+
+Return value:
+bool - true if key is in selection keys and false if it is not
+```
+
+---
+# Control Names Used by Frame and Widgets
+---
+## namespace control_names
+```
+const std::string up = "up"
+const std::string down = "down"
+const std::string right = "right"
+const std::string left = "left"
+const std::string select = "select"
+const std::string quit = "quit
 ```
