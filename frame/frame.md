@@ -8,8 +8,11 @@ bool stale()
 void set_controls(int select, int quit, int up, int down, int left, int right)
 void get_controls(int& select, int& quit, int& up, int& down, int& left, int& right)
 void set_controls(controls* centralized_controls)
+void set_selection_exit_keys(const std::vector<int>& exit_keys)
+std::vector<int> get_selection_exit_keys()
 void set_selection(int selection)
 int get_selection()
+bool selection_exit_key_used()
 void enable_dec(bool enable)
 void use_light_dec_formatting(bool light_formatting)
 bool dec_enabled()
@@ -107,6 +110,28 @@ int& right - ascii code defining keystroke to highlight widget one column right
 ```
 
 ---
+## set_selection_exit_keys
+**void set_selection_exit_keys(const std::vector<int>& exit_keys)**
+```
+Description:
+defines what keys can be pressed to exit the get_selection function
+
+Parameters:
+const std::vector<int>& exit_keys - keys that can be used to exit the get_selection function
+```
+
+---
+## get_selection_exit_keys
+**std::vector<int> get_selection_exit_keys()**
+```
+Description:
+returns the keys that can be pressed to exit the get_selection function
+
+Return value:
+std::vector<int> - keys that can be used to exit the get_selection function
+```
+
+---
 ## set_selection
 **void set_selection(int selection)**
 ```
@@ -126,6 +151,17 @@ blocking function that allows the user to select a widget and then returns the I
 
 Return value:
 int - ID of selected widget (-1 if none are selected)
+```
+
+---
+## selection_exit_key_used
+**bool selection_exit_key_used()**
+```
+Description:
+used to determine if an exit key was used to exit the get_selection function
+
+Return value:
+bool - true if an exit key was used to exit the get_selection function or false if a widget was selected to exit
 ```
 
 ---
