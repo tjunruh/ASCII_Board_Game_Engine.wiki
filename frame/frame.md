@@ -8,6 +8,7 @@ bool stale()
 void set_controls(int select, int quit, int up, int down, int left, int right)
 void get_controls(int& select, int& quit, int& up, int& down, int& left, int& right)
 void set_controls(controls* centralized_controls)
+void set_selection(int selection)
 int get_selection()
 void enable_dec(bool enable)
 void use_light_dec_formatting(bool light_formatting)
@@ -103,6 +104,17 @@ int& up - ascii code defining keystroke to highlight widget one row up
 int& down - ascii code defining keystroke to highlight widget one row down
 int& left - ascii code defining keystroke to highlight widget one column left
 int& right - ascii code defining keystroke to highlight widget one column right
+```
+
+---
+## set_selection
+**void set_selection(int selection)**
+```
+Description:
+Sets which widget will be highlighted at the beginning next time get_selection is used
+
+Parameters:
+int selection - id of the widget that should be highlighted at the beginning next time get_selection is used
 ```
 
 ---
