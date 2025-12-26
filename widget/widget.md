@@ -13,6 +13,7 @@ void set_highlight_character(char character)
 void set_width_multiplier(float multiplier)
 void set_spacing_width_multipliers(float left_multiplier, float right_multiplier)
 void set_border_spacing_width_multipliers(float left_multiplier, float right_multiplier)
+void set_title(const std::string& title)
 void add_border(bool border)
 void use_spacing_width_multipliers(bool use)
 void set_selectable(bool selectable)
@@ -26,6 +27,7 @@ char get_highlight_character()
 float get_width_multiplier()
 void get_spacing_width_multipliers(float& left_multiplier, float& right_multiplier)
 void get_border_spacing_width_multipliers(float& left_multiplier, float& right_multiplier)
+std::string get_title()
 unsigned int get_width(bool include_spacing=false)
 unsigned int get_height(bool include_spacing=false)
 int get_x_origin()
@@ -169,6 +171,17 @@ sets the multipliers used to dynamically determine the distance between the bord
 Parameters:
 float left_multiplier - used to determine the width of the widget's left spacing as a percent of the total terminal width (if the board multiplier is half of the spacing multiplier, the side border will be placed half way between the spacing width and the widget)
 float right_multiplier - used to determine the width of the widget's right spacing as a percent of the total terminal width (if the board multiplier is half of the spacing multiplier, the side border will be placed half way between the spacing width and the widget)
+```
+
+---
+## set_title
+**void set_title(const std::string& title)**
+```
+Description:
+sets text that will be displayed above the widget in the border if the widget has a border (title will not be displayed if the widget does not have a border)
+
+Parameters:
+const std::string& title - title to be displayed in border above widget
 ```
 
 ---
@@ -320,6 +333,17 @@ returns the multipliers used to dynamically determine the distance between the b
 Parameters:
 float& left_multiplier - used to determine the width of the widget's left spacing as a percent of the total terminal width (if the board multiplier is half of the spacing multiplier, the side border will be placed half way between the spacing width and the widget)
 float& right_multiplier - used to determine the width of the widget's right spacing as a percent of the total terminal width (if the board multiplier is half of the spacing multiplier, the side border will be placed half way between the spacing width and the widget)
+```
+
+---
+## get_title
+**std::string get_title()**
+```
+Description:
+returns the widget's title
+
+Return value:
+std::string - widget's title
 ```
 
 ---
